@@ -55,6 +55,6 @@ Select a location for the project that will be created, and let Game Maker Studi
 
 Now that you have Undermaker setup you can begin creating stuff!
 
-Visit the [User Manual page]() to learn how to make diverse stuff in the Undermaker engine.
+Visit the [User Manual page](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual) to learn how to make diverse stuff in the Undermaker engine.
 
-If you are looking to edit the engine to do more advanced systems, mechanics or animations visit the [Programmer Manual page]() to learn how to modify the Undermaker engine without breaking it.
+If you are looking to edit the engine to do more advanced systems, mechanics or animations visit the [Programmer Manual page](https://github.com/Cezar-Andrade/Undermaker/wiki/Programmer-Manual) to learn how to modify the Undermaker engine without breaking it.
