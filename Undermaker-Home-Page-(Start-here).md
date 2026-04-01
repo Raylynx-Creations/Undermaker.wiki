@@ -26,7 +26,7 @@ blablabla I have no reason x3 (I will come up with a reason I swear)
 
 If you're new to Undermaker follow this guide to get you started with a simple tutorial on how to get the template running on Game Maker Studio 2 and start making Undertale fangames!
 
-[hyperlink blocked]
+[Get Started with Undermaker page](https://github.com/Cezar-Andrade/Undermaker/wiki/Getting-Started-with-Undermaker)
 
 ## Undermaker engine reference
 
