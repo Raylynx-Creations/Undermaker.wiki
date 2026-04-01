@@ -45,4 +45,4 @@ This section details and explains how the various parts and systems of Undermake
 > [!TIP]
 > Knowledge in using Game Maker Studio 2 and its language is recommended for you to not have trouble understanding how the whole engine works or get errors editing the source code of Undermaker.
 
-[hyperlink blocked]
+[Programmer Manual page](https://github.com/Cezar-Andrade/Undermaker/wiki/Programmer-Manual)
