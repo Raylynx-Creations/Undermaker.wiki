@@ -53,9 +53,21 @@ Are the ones that do a lot of interactions when the player is doging an enemy at
 
 The rest of the objects are just childs of the other objects with their predefined properties, except obj_game, ***DO NOT TOUCH OBJ_GAME UNDER ANY CIRCUMSTANCE IF YOU DON'T KNOW WHAT YOU'RE DOING***, obj_game is the core of the Undermaker engine, the one that coordinates all events in game menus, overworld and battles.
 
+## Scripts
+
+Scripts are the place where code is stored in functions or constructors to do diverse actions in the engine, separated in two sections, the <ins>Custom Stuff</ins> section is the one you will manage, for more advanced stuff and modifying the engine see the [Programmer Manual page](https://github.com/Cezar-Andrade/Undermaker/wiki/Programmer-Manual) as you will be interacting with the <ins>Engine</ins> section to know the ins and outs of the Undermaker engine.
+
+<img width="282" height="513" alt="image" src="https://github.com/user-attachments/assets/3826e1b2-d9aa-413d-90c6-150aaf066c32" />
+
+A brief explanation and detail on what the scripts contain and how you should use them is detailed in their corresponding section, just click on the script page you want to know about.
+
+- [list all scripts, soon x3]
+
 ## Functions
 
 Functions although not part of fancy objects that you can drag and drop on rooms or nice looking visuals are the source of important features the engine can trigger like events, battle sequences, random encounter settings and much more.
+
+<img width="769" height="417" alt="image" src="https://github.com/user-attachments/assets/62ebf0bd-f279-4bdb-900e-b585b7853888" />
 
 There's a lot of functions used in different parts of the game, some of them only work on battles, others on overworld and others anywhere and change the settings of the game or trigger stuff.
 
@@ -63,14 +75,6 @@ There's a lot of functions used in different parts of the game, some of them onl
 > It is important that you avoid executing functions where they are not meant to be executed, keep overworld functions only when the player is on an overworld room and battle functions only when the player is in battle, not doing so will cause errors, crashes or worse.
 
 A list of all functions and their intended way of usage can be found in the [User Functions page]()
-
-## Scripts
-
-Scripts are the place where code is stored in functions or constructors to do diverse actions in the engine, separated in two sections, the <ins>Custom Stuff</ins> section is the one you will manage, for more advanced stuff and modifying the engine see the [Programmer Manual page](https://github.com/Cezar-Andrade/Undermaker/wiki/Programmer-Manual) as you will be interacting with the <ins>Engine</ins> section to know the ins and outs of the Undermaker engine.
-
-A brief explanation and detail on what the scripts contain and how you should use them is detailed in their corresponding section, just click on the script page you want to know about.
-
-- [list all scripts, soon x3]
 
 # Engine Parts
 
