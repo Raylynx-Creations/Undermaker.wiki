@@ -71,7 +71,7 @@ Functions although not part of fancy objects that you can drag and drop on rooms
 
 There's a lot of functions used in different parts of the game, some of them only work on battles, others on overworld and others anywhere and change the settings of the game or trigger stuff.
 
-> [!IMPORTANT]
+> [!CAUTION]
 > It is important that you avoid executing functions where they are not meant to be executed, keep overworld functions only when the player is on an overworld room and battle functions only when the player is in battle, not doing so will cause errors, crashes or worse.
 
 A list of all functions and their intended way of usage can be found in the [User Functions page]()
@@ -93,6 +93,6 @@ If you don't want to make a menu yet, you have to at least make a simple one so 
 3. [Setting up submenus for settings or more]()
 4. [Making an achievement menu system]()
 
-## Overworld Management
+## Overworld
 
 To be continued...
