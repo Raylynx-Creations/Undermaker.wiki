@@ -44,6 +44,7 @@ Of all the objects in the Undermaker engine, the ones you should worry about the
 - [obj_trigger]()
 - [obj_renderer]()
 - [obj_player_overworld]()
+
 As these are the generic objects that will give shape to everything in the **overworld rooms** (obj_renderer specially works in battles too).
 
 In battles the objects:
@@ -52,6 +53,7 @@ In battles the objects:
 - [obj_battle_box]()
 - [obj_battle_button]()
 - [obj_player_battle]()
+
 Are the ones that do a lot of interactions when the player is doging an enemy attack, even the buttons have their own way of interacting.
 
 The rest of the objects are just childs of the other objects with their predefined properties, except obj_game, ***DO NOT TOUCH OBJ_GAME UNDER ANY CIRCUMSTANCE IF YOU DON'T KNOW WHAT YOU'RE DOING***, obj_game is the core of the Undermaker engine, the one that coordinates all events in game menus, overworld and battles.
