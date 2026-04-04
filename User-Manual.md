@@ -131,7 +131,7 @@ If you don't want to make a menu yet, you have to at least make a simple one so 
 
 You will be working mainly in the script <ins>scr_game_menu</ins> for all the stuff that can be done with a game menu.
 
-1. [Learning the basics of how to make a game menu]()
+1. [Basics of how to make a game menu]()
 2. [Making a simple game menu]()
 3. [Setting up submenus for settings or more]()
 4. [Making an achievement menu system]()
@@ -151,7 +151,7 @@ The overworld is mostly object oriented, so it is recommended you understand the
 > [!WARNING]
 > In the overworld there has to be always an <ins>obj_player_overworld</ins> present, even in battles too (although is invisible there), mostly because most interactions and events depend on the player, so make sure the player is always present and never removed, if you need the player removed and such, set its alpha to 0 and make it not collidable.
 
-1. [Learning the basics of overworld rooms]()
+1. [Basics of overworld rooms]()
 2. [Properties of the player object]()
 3. [Managing interactions in objects (pushing, state manipulation, moving)]()
 4. [Room transitions]()
@@ -202,17 +202,38 @@ Items are also an important part of Undertale, giving you stats as equippable ar
 
 Mainly you will edit the script <ins>scr_item_functions</ins> where you will be modifying the existing code to make diverse behaviors on your items that you define and the language text file named <ins>Item pool <language>.json</ins>.
 
-1. [Learning the basic of item properties and creation]()
+1. [Basics of item properties and creation]()
 2. [Defining item dialogues and types]()
 3. [Triggering events with items]()
 
-## Saving Progress and Data
+## Saving Progress and Data (Settings)
 
+Progress in games need to have a way to be saved so players can take breaks and come back where they left the game last time, managing and saving said progress correctly and properly is important for any game for that reason.
 
+<img width="413" height="163" alt="image" src="https://github.com/user-attachments/assets/39ff0522-bed8-40be-a863-e8755fa51437" />
+
+Saving data of the game and settings are handled differently with specific functions and objects, including a little interface for the player to select if they want to save and some stats of the game being shown to the player.
+
+> [!NOTE]
+> By default the engine itself only handles one save file, there are not multiple save files, if you want to add support to multiple save files, check out the [Programmer Manual](https://github.com/Cezar-Andrade/Undermaker/wiki/Programmer-Manual) for it.
+
+1. [Saving in-game with save points in overworld]()
+2. [Saving game settings from the game menu]()
 
 ## Language Text Files
 
+While not necessary, the Language Text Files are used in the engine to give an easy way to access text used in the game for translation purposes, all dialogs, UI texts are packed in these files so it is not scattered around in the game and can easily be translated.
 
+<img width="539" height="171" alt="image" src="https://github.com/user-attachments/assets/bf924732-8ec3-41d2-9485-a6aa985b308b" />
+
+> [!NOTE]
+> Although they are called Language Text Files because they **contain text for the game to display**, these files are in <ins>.json format</ins> actually.
+
+Some other files have a bit more of purpose in them, but it's up to you if you want to use them for that as well, their main usage is for translating text to other languages so you can add languages to your game easily. 
+
+1. [Basics of the language text files]()
+2. [UI text language files]()
+3. [Dialogues and Item language text files]()
 
 ## Battles
 
@@ -248,7 +269,7 @@ There cannot be battles without enemies! Here you will learn how to use the func
 
 You will be working mainly with the script <ins>scr_enemies</ins> for all your enemy creation stuff, other scripts manage specific parts of enemies like the attacks and bullets they use, but that's covered in the [Enemy Attacks and Bullets section](#enemy-attacks-and-bullets).
 
-1. [Learning the basics of enemy properties]()
+1. [Basics of enemy properties]()
 2. [Position and animation of enemies]()
 3. [Flavor text dialog flow control and manipulation]()
 4. [Dialog and Attack selection of enemies]()
@@ -256,19 +277,57 @@ You will be working mainly with the script <ins>scr_enemies</ins> for all your e
 
 ### Enemy Attacks and Bullets (Menu Attacks too)
 
+An enemie poses no threat without attacks! The attacks may vary in many aspects, from very simple normal attack, to complex mind bending ones, even ones that can mess with the UI and battle box, etc.
 
+<img width="435" height="274" alt="image" src="https://github.com/user-attachments/assets/3d2af3ae-a54c-4374-84b3-48253f2c71a6" />
+
+To teach you how to make attacks since there's several functions on how you manipulate and handle bullets as well as the dodging area, alongside the many modes the player's soul can have, there will be sections dedicated to each and every single one of those features.
+
+You will be working mainly with the script <ins>scr_enemie_bullets</ins> and <ins>scr_enemie_attacks</ins> for all your enemy bullets and attack creation stuff.
+
+> [!NOTE]
+> If you want to <ins>create more player soul modes</ins>, you will have to mess around with the engine a little bit, check out the [Programmer Manual](https://github.com/Cezar-Andrade/Undermaker/Programmer-Manual) for that.
+
+1. [Basics of attack creation properties]()
+2. [Menu attacks vs Normal attacks (properties)]()
+3. [Bullet properties and manipulation]()
+4. [Battle box properties and manipulation (Polygonal box)]()
+5. [Player soul properties and manipulation (Soul modes)]()
 
 ### Player Attacks (FIGHT)
 
+Player attacks are the little mini games that are used to determinate how potent your attack towards the enemy will be, you are able to create your own custom attacks to spice up your game with how the different weapons play out in battle.
 
+<img width="570" height="137" alt="image" src="https://github.com/user-attachments/assets/5cda58d1-b9a2-4040-ac3e-a773c133f8a6" />
+
+You will be working mainly with the script <ins>scr_player_attacks</ins> for all your player attack related stuff.
+
+1. [Basics of player attack properties]()
+2. [Creating a player attack]()
+3. [Handling damage UI animations and enemy function execution]()
 
 ### Player Flee Events (MERCY - FLEE)
 
+Whenver the player attempts to FLEE from the MERCY menu, an event is triggered, which creates an instance of an animation to define its behavior and if you actually succeed or not in escaping a battle.
 
+<img width="224" height="94" alt="image" src="https://github.com/user-attachments/assets/ba432b1f-25ca-437b-8e0f-0403b62e7052" />
+
+By default a chance is being handled and given to you to define if you actually did manage to flee or not, you can change that autcome in the FLEE event, and play out animations to give life on how you are exactly FLEEing a battle.
+
+1. [Basics of FLEE event properties]()
+2. [FLEE chance management and overriding outcome]()
+3. [FLEE event selection in battles]()
 
 ### Battle Backgrounds
 
+Battles come with background to flesh out the ambience in which they are happening and give life to battles, or just have something more entertaining to look at than a plain dark background.
 
+<img width="544" height="234" alt="image" src="https://github.com/user-attachments/assets/610dc8b8-c0f6-40ca-a020-a9e89241b679" />
+
+While making background is not necessary, it's quite easy to make and some functions to start the battle give you a way to start a battle with you defined background.
+
+1. [Basics of battle background properties]()
+2. [Changing backgrounds in the middle of a battle]()
 
 ### Random Encounters (Battle Triggering)
 
