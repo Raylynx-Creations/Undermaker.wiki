@@ -110,7 +110,14 @@ A list of all functions and their intended way of usage can be found in the [Use
 
 ## Game Configuration and Settings (Recommended first thing you do)
 
+These are constants and variables that you define to setup the game's initial settings, game window size in which resolution will be calculated, and more settings that define some aspects of the game.
 
+<img width="420" height="289" alt="image" src="https://github.com/user-attachments/assets/d856da18-066c-4184-9454-a43d6c3a8d52" />
+
+> [!NOTE]
+> While the settings and configurations may not be many, it is important to name what they do and how these impact the game in their own section.
+
+[Game configuration and settings]()
 
 ## Game Menu (Recommended second thing you do when creating your game)
 
@@ -153,7 +160,17 @@ The overworld is mostly object oriented, so it is recommended you understand the
 
 ### Cell Functions (Player Menu)
 
+Whenever the player is in their menu, they can see their stats, items in the inventory and use their cellphone to do actions like calling other characters or accessing dimentional boxes, but it could be something more.
 
+<img width="466" height="268" alt="image" src="https://github.com/user-attachments/assets/ca136479-45fc-4a2b-95b2-0c5da1a3afd8" />
+
+So the Cell functions are just functions that execute when the player selects the CELL and selects an option of many, they are found in the <ins>scr_cell_functions</ins>.
+
+> [!IMPORTANT]
+> The CELL options's UI text is located in the <ins>UI texts <language>.json</ins> file as the system requires it so, make sure you use those as well as using the dialogues from the <ins>Dialogues <language>.json</ins> file for translation purposes.
+
+1. [Setting up the CELL options]()
+2. [Executing functions/events from CELL options]()
 
 ## Dialogues system
 
