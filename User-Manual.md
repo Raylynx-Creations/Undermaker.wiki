@@ -215,7 +215,7 @@ Progress in games need to have a way to be saved so players can take breaks and 
 Saving data of the game and settings are handled differently with specific functions and objects, including a little interface for the player to select if they want to save and some stats of the game being shown to the player.
 
 > [!NOTE]
-> By default the engine itself only handles one save file, there are not multiple save files, if you want to add support to multiple save files, check out the [Programmer Manual](https://github.com/Cezar-Andrade/Undermaker/wiki/Programmer-Manual) for it.
+> By default the engine itself only handles one save file, there are not multiple save files, if you want to add support to multiple save files, check out the [Programmer Manual page](https://github.com/Cezar-Andrade/Undermaker/wiki/Programmer-Manual) for it.
 
 1. [Saving in-game with save points in overworld]()
 2. [Saving game settings from the game menu]()
@@ -267,7 +267,7 @@ There cannot be battles without enemies! Here you will learn how to use the func
 
 <img width="477" height="302" alt="image" src="https://github.com/user-attachments/assets/53070971-091c-41cb-8018-9b5a8ffaccda" />   <img width="533" height="312" alt="image" src="https://github.com/user-attachments/assets/a2c5c7ae-96af-43fb-bd82-b1d94f06bd5d" />
 
-You will be working mainly with the script <ins>scr_enemies</ins> for all your enemy creation stuff, other scripts manage specific parts of enemies like the attacks and bullets they use, but that's covered in the [Enemy Attacks and Bullets section](#enemy-attacks-and-bullets).
+You will be working mainly with the script <ins>scr_enemies</ins> for all your enemy creation stuff, other scripts manage specific parts of enemies like the attacks and bullets they use, but that's covered in the [Enemy Attacks and Bullets section](#enemy-attacks-and-bullets-menu-attacks-too).
 
 1. [Basics of enemy properties]()
 2. [Position and animation of enemies]()
@@ -286,7 +286,7 @@ To teach you how to make attacks since there's several functions on how you mani
 You will be working mainly with the script <ins>scr_enemie_bullets</ins> and <ins>scr_enemie_attacks</ins> for all your enemy bullets and attack creation stuff.
 
 > [!NOTE]
-> If you want to <ins>create more player soul modes</ins>, you will have to mess around with the engine a little bit, check out the [Programmer Manual](https://github.com/Cezar-Andrade/Undermaker/Programmer-Manual) for that.
+> If you want to <ins>create more player soul modes</ins>, you will have to mess around with the engine a little bit, check out the [Programmer Manual page](https://github.com/Cezar-Andrade/Undermaker/wiki/Programmer-Manual) for that.
 
 1. [Basics of attack creation properties]()
 2. [Menu attacks vs Normal attacks (properties)]()
