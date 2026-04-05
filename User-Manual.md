@@ -103,7 +103,7 @@ There's a lot of functions used in different parts of the game, some of them onl
 > [!CAUTION]
 > It is important that you avoid executing functions where they are not meant to be executed, keep overworld functions only when the player is on an overworld room and battle functions only when the player is in battle, not doing so will cause errors, crashes or worse.
 
-A list of all functions and their intended way of usage can be found in the [User Functions page]()
+A list of all functions and their intended way of usage can be found in the [User Functions page](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Functions)
 
 # Engine Parts
 
@@ -119,7 +119,7 @@ These are constants and variables that you define to setup the game's initial se
 > [!NOTE]
 > While the settings and configurations may not be many, it is important to name what they do and how these impact the game in their own section.
 
-[Game configuration and settings]()
+[Game configuration and settings](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Game-configuration-and-settings)
 
 ## Game Menu (Recommended second thing you do when creating your game)
 
@@ -133,11 +133,11 @@ If you don't want to make a menu yet, you have to at least make a simple one so 
 
 You will be working mainly in the script <ins>scr_game_menu</ins> for all the stuff that can be done with a game menu.
 
-1. [Basics of how to make a game menu]()
-2. [Making a simple game menu]()
-3. [Setting up submenus for settings or more]()
-4. [Making an achievement menu system]()
-5. [Testing rooms without a game menu (Skipping the game menu)]()
+1. [Basics of how to make a game menu](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Game-menu#1-basics-of-game-menu-properties)
+2. [Making a simple game menu](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Game-menu#2-making-a-simple-game-menu)
+3. [Setting up submenus for settings or more](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Game-menu#3-setting-up-submenus-for-settings-or-more)
+4. [Making an achievement menu system](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Game-menu#4-making-an-achievement-menu-system)
+5. [Testing rooms without a game menu (Skipping the game menu)](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Game-menu#5-testing-rooms-without-a-game-menu-skipping-the-game-menu)
 
 ## Overworld and Player in the Overworld
 
@@ -153,12 +153,12 @@ The overworld is mostly object oriented, so it is recommended you understand the
 > [!WARNING]
 > In the overworld there has to be always an <ins>obj_player_overworld</ins> present, even in battles too (although is invisible there), mostly because most interactions and events depend on the player, so make sure the player is always present and never removed, if you need the player removed and such, set its alpha to 0 and make it not collidable.
 
-1. [Basics of overworld rooms]()
-2. [Properties of the player object]()
-3. [Managing interactions in objects (pushing, state manipulation, moving)]()
-4. [Room transitions]()
-5. [Event management and triggering]()
-6. [Music and dynamic borders in overworld]()
+1. [Basics of overworld rooms](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Overworld-and-player-in-the-overworld#1-basics-of-overworld-rooms)
+2. [Properties of the player object](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Overworld-and-player-in-the-overworld#2-properties-of-the-player-object)
+3. [Managing interactions in objects (pushing, state manipulation, moving)](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Overworld-and-player-in-the-overworld#3-managing-interactions-in-objects-pushing-state-manipulation-moving)
+4. [Room transitions](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Overworld-and-player-in-the-overworld#4-room-transitions)
+5. [Event management and triggering](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Overworld-and-player-in-the-overworld#5-event-management-and-triggering)
+6. [Music and dynamic borders in overworld](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Overworld-and-player-in-the-overworld#6-music-and-dynamic-borders-in-overworld)
 
 ### Cell Functions (Player Menu)
 
@@ -171,8 +171,8 @@ So the Cell functions are just functions that execute when the player selects th
 > [!IMPORTANT]
 > The CELL options's UI text is located in the <ins>UI texts <language>.json</ins> file as the system requires it so, make sure you use those as well as using the dialogues from the <ins>Dialogues <language>.json</ins> file for translation purposes.
 
-1. [Setting up the CELL options]()
-2. [Executing functions/events from CELL options]()
+1. [Setting up the CELL options](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Overworld-‐-Cell-functions-(Player-menu)#1-setting-up-the-cell-options)
+2. [Executing functions/events from CELL options](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Overworld-‐-Cell-functions-(Player-menu)#2-executing-functionsevents-from-cell-options)
 
 ## Dialogues system
 
@@ -186,9 +186,9 @@ The dialogues system is an entire separate thing that doesn't depend on Overworl
 
 To create different dialogues and trigger different events while a dialog is playing, as well as other features the dialog system has included in them, dialogues use a variety of <ins>commands</ins> enclosed in **squared brackets []** with specific words and data in them to make the text have different effects and trigger other functions of the game.
 
-1. [How to create dialog instances anywhere in the game]()
-2. [Commands of the dialog system]()
-3. [Usage and manipulation of the dialog system through its exposed functions]()
+1. [How to create dialog instances anywhere in the game](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Dialogues-system#1-how-to-create-dialog-instances-anywhere-in-the-game)
+2. [Commands of the dialog system](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Dialogues-system#2-commands-of-the-dialog-system)
+3. [Usage and manipulation of the dialog system through its exposed functions](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Dialogues-system#3-usage-and-manipulation-of-the-dialog-system-through-its-exposed-functions)
 
 > [!NOTE]
 > The dialogues used in the whole engine use this system, so anywhere where you the engine asks for a dialogue, you can use the commands and dialog functions as long as you use the correct **reference of the dialog system**, which is the <ins>obj_game.dialog</ins> variable.
@@ -204,9 +204,9 @@ Items are also an important part of Undertale, giving you stats as equippable ar
 
 Mainly you will edit the script <ins>scr_item_functions</ins> where you will be modifying the existing code to make diverse behaviors on your items that you define and the language text file named <ins>Item pool <language>.json</ins>.
 
-1. [Basics of item properties and creation]()
-2. [Defining item dialogues and types]()
-3. [Triggering events with items]()
+1. [Basics of item properties and creation](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Items#1-basics-of-item-properties-and-creation)
+2. [Defining item dialogues and types](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Items#2-defining-item-dialogues-and-types)
+3. [Triggering events with items](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Items#3-triggering-events-with-items)
 
 ## Saving Progress and Data (Settings)
 
@@ -219,8 +219,8 @@ Saving data of the game and settings are handled differently with specific funct
 > [!NOTE]
 > By default the engine itself only handles one save file, there are not multiple save files, if you want to add support to multiple save files, check out the [Programmer Manual page](https://github.com/Cezar-Andrade/Undermaker/wiki/Programmer-Manual) for it.
 
-1. [Saving in-game with save points in overworld]()
-2. [Saving game settings from the game menu]()
+1. [Saving in-game with save points in overworld](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Saving-progress-and-data-(Settings)#1-saving-in-game-with-save-points-in-overworld)
+2. [Saving game settings from the game menu](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Saving-progress-and-data-(Settings)#2-saving-game-settings-from-the-game-menu)
 
 ## Language Text Files
 
