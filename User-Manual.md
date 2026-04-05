@@ -37,22 +37,22 @@ Objects are the core of any Game Maker Studio 2 project, without them there's no
 A list of objects will be given which you can click on and see more information about them, what properties they contain and how you can use them in the Undermaker engine.
 
 Of all the objects in the Undermaker engine, the ones you should worry about the most are:
-- [obj_collision]()
-- [obj_entity]()
-- [obj_interaction]()
-- [obj_spawn_point]()
-- [obj_trigger]()
-- [obj_renderer]()
-- [obj_player_overworld]()
+- [obj_collision](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_collision---collision-object)
+- [obj_entity](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_entity---entity-object)
+- [obj_interaction](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_interaction---interaction-object)
+- [obj_spawn_point](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_spawn_point---spawn-point-object)
+- [obj_trigger](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_trigger---trigger-object)
+- [obj_renderer](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_renderer---auxiliar-renderer-object)
+- [obj_player_overworld](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_player_overworld---player-object)
 
 As these are the generic objects that will give shape to everything in the **overworld rooms** (obj_renderer specially works in battles too).
 
 In battles the objects:
-- [obj_battle_bullet]()
-- [obj_battle_platform]()
-- [obj_battle_box]()
-- [obj_battle_button]()
-- [obj_player_battle]()
+- [obj_battle_bullet](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_battle_bullet---bullet-object)
+- [obj_battle_platform](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_battle_platform---platform-object)
+- [obj_battle_box](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_battle_box---boxarena-object)
+- [obj_battle_button](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_battle_button---button-object)
+- [obj_player_battle](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_player_battle---players-soul-object)
 
 Are the ones that do a lot of interactions when the player is doging an enemy attack, even the buttons have their own way of interacting.
 
@@ -67,30 +67,30 @@ Scripts are the place where code is stored in functions or constructors to do di
 A brief explanation and detail on what the scripts contain and how you should use them is detailed in their corresponding section, just click on the script page you want to know more about.
 
 Battle scripts:
-- [scr_battle_backgrounds]()
-- [scr_random_encounter]()
-- [scr_enemies]()
-- [scr_enemie_attacks]()
-- [scr_enemie_bullets]()
-- [scr_menu_attacks]()
-- [scr_flee_events]()
-- [scr_player_attacks]()
+- [scr_battle_backgrounds](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_battle_backgrounds---battle-backgrounds)
+- [scr_random_encounter](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_random_encounter---random-encounter-functions)
+- [scr_enemies](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_enemies---enemies)
+- [scr_enemie_attacks](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_enemie_attacks---enemy-normal-attacks)
+- [scr_enemie_bullets](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_enemie_bullets---enemy-bullet-behaviors)
+- [scr_menu_attacks](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_menu_attacks---enemy-menu-attacks)
+- [scr_flee_events](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_flee_events---flee-events)
+- [scr_player_attacks](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_player_attacks---player-attacks)
 
 Overworld scripts:
-- [scr_cell_functions]()
+- [scr_cell_functions](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_cell_functions---cell-option-behaviors)
 
 Util scripts (Scripts that are useful anywhere on the game, overworld or battle):
-- [scr_custom_dialog_functions]()
-- [scr_item_functions]()
+- [scr_custom_dialog_functions](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_custom_dialog_functions---custom-user-made-functionsbehaviors)
+- [scr_item_functions](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_item_functions---item-function-behaviors)
 
 General scripts (Settings, data of the game and helper functions):
-- [scr_game_constants]()
-- [scr_game_menu]()
-- [scr_game_settings]()
-- [scr_get_texts_functions]()
-- [scr_initial_save_file_data]()
-- [scr_room_border_ids]()
-- [scr_room_music_ids]()
+- [scr_game_constants](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_game_constants---game-constant-configuration)
+- [scr_game_menu](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_game_menu---game-menu)
+- [scr_game_settings](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_game_settings---game-settings-configuration)
+- [scr_get_texts_functions](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_get_texts_functions---auxiliar-language-text-files-fetching-functions)
+- [scr_initial_save_file_data](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_initial_save_file_data---initial-save-file-configuration)
+- [scr_room_border_ids](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_room_border_ids---room-border-definition)
+- [scr_room_music_ids](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_room_music_ids---overworld-room-music-definition)
 
 ## Functions
 
