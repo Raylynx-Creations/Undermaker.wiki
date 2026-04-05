@@ -233,9 +233,9 @@ While not necessary, the Language Text Files are used in the engine to give an e
 
 Some other files have a bit more of purpose in them, but it's up to you if you want to use them for that as well, their main usage is for translating text to other languages so you can add languages to your game easily. 
 
-1. [Basics of the language text files]()
-2. [UI text language files]()
-3. [Dialogues and Item language text files]()
+1. [Basics of the language text files](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Language-text-files#1-basics-of-the-language-text-files)
+2. [UI text language files](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Language-text-files#2-ui-text-language-files)
+3. [Dialogues and Item language text files](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Language-text-files#3-dialogues-and-item-language-text-files)
 
 ## Battles
 
@@ -271,11 +271,11 @@ There cannot be battles without enemies! Here you will learn how to use the func
 
 You will be working mainly with the script <ins>scr_enemies</ins> for all your enemy creation stuff, other scripts manage specific parts of enemies like the attacks and bullets they use, but that's covered in the [Enemy Attacks and Bullets section](#enemy-attacks-and-bullets-menu-attacks-too).
 
-1. [Basics of enemy properties]()
-2. [Position and animation of enemies]()
-3. [Flavor text dialog flow control and manipulation]()
-4. [Dialog and Attack selection of enemies]()
-5. [ACT commands on enemies]()
+1. [Basics of enemy properties](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Enemies#1-basics-of-enemy-properties)
+2. [Position and animation of enemies](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Enemies#2-position-and-animation-of-enemies)
+3. [Flavor text dialog flow control and manipulation](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Enemies#3-flavor-text-dialog-flow-control-and-manipulation)
+4. [Dialog and Attack selection of enemies](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Enemies#4-dialog-and-attack-selection-of-enemies)
+5. [ACT commands on enemies](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Enemies#5-act-commands-on-enemies)
 
 ### Enemy Attacks and Bullets (Menu Attacks too)
 
@@ -290,11 +290,11 @@ You will be working mainly with the script <ins>scr_enemie_bullets</ins> and <in
 > [!NOTE]
 > If you want to <ins>create more player soul modes</ins>, you will have to mess around with the engine a little bit, check out the [Programmer Manual page](https://github.com/Cezar-Andrade/Undermaker/wiki/Programmer-Manual) for that.
 
-1. [Basics of attack creation properties]()
-2. [Menu attacks vs Normal attacks (properties)]()
-3. [Bullet properties and manipulation]()
-4. [Battle box properties and manipulation (Polygonal box)]()
-5. [Player soul properties and manipulation (Soul modes)]()
+1. [Basics of attack creation properties](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Enemy-attacks-and-bullets-(Menu-attacks-too)#1-basics-of-attack-creation-properties)
+2. [Menu attacks vs Normal attacks (properties)](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Enemy-attacks-and-bullets-(Menu-attacks-too)#2-menu-attacks-vs-normal-attacks-properties)
+3. [Bullet properties and manipulation](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Enemy-attacks-and-bullets-(Menu-attacks-too)#3-bullet-properties-and-manipulation)
+4. [Battle box properties and manipulation (Polygonal box)](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Enemy-attacks-and-bullets-(Menu-attacks-too)#4-battle-box-properties-and-manipulation-polygonal-box)
+5. [Player soul properties and manipulation (Soul modes)](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Enemy-attacks-and-bullets-(Menu-attacks-too)#5-player-soul-properties-and-manipulation-soul-modes)
 
 ### Player Attacks (FIGHT)
 
@@ -304,9 +304,9 @@ Player attacks are the little mini games that are used to determinate how potent
 
 You will be working mainly with the script <ins>scr_player_attacks</ins> for all your player attack related stuff.
 
-1. [Basics of player attack properties]()
-2. [Creating a player attack]()
-3. [Handling damage UI animations and enemy function execution]()
+1. [Basics of player attack properties](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Player-attacks-(FIGHT)#1-basics-of-player-attack-properties)
+2. [Creating a player attack](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Player-attacks-(FIGHT)#2-creating-a-player-attack)
+3. [Handling damage UI animations and enemy function execution](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Player-attacks-(FIGHT)#3-handling-damage-ui-animations-and-enemy-function-execution)
 
 ### Player Flee Events (MERCY - FLEE)
 
@@ -316,9 +316,9 @@ Whenver the player attempts to FLEE from the MERCY menu, an event is triggered, 
 
 By default a chance is being handled and given to you to define if you actually did manage to flee or not, you can change that autcome in the FLEE event, and play out animations to give life on how you are exactly FLEEing a battle.
 
-1. [Basics of FLEE event properties]()
-2. [FLEE chance management and overriding outcome]()
-3. [FLEE event selection in battles]()
+1. [Basics of FLEE event properties](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Player-flee-events-(MERCY-‐-FLEE)#1-basics-of-flee-event-properties)
+2. [FLEE chance management and overriding outcome](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Player-flee-events-(MERCY-‐-FLEE)#2-flee-chance-management-and-overriding-outcome)
+3. [FLEE event selection in battles](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Player-flee-events-(MERCY-‐-FLEE)#3-flee-event-selection-in-battles)
 
 ### Battle Backgrounds
 
@@ -328,8 +328,8 @@ Battles come with background to flesh out the ambience in which they are happeni
 
 While making background is not necessary, it's quite easy to make and some functions to start the battle give you a way to start a battle with you defined background.
 
-1. [Basics of battle background properties]()
-2. [Changing backgrounds in the middle of a battle]()
+1. [Basics of battle background properties](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Battle-backgrounds#1-basics-of-battle-background-properties)
+2. [Changing backgrounds in the middle of a battle](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Battle-backgrounds#2-changing-backgrounds-in-the-middle-of-a-battle)
 
 ### Random Encounters (Battle Triggering)
 
@@ -340,6 +340,6 @@ While not necessary for you to setup (in case you want to make a full on somewha
 > [!TIP]
 > It is recommended you have a solid understanding on how Enemies are created and managed as well as Battle Backgrounds since we need enemies to trigger a random battle encounter and a background to give it more life (although background is not mandatory), if you're triggering a battle sequence to just dodge one single attack, then you don't necessarilly need enemies, but you do need an <ins>Enemy Attack</ins> at least.
 
-1. [Configuring and setting up the random encounters]()
-2. [Triggering battles without the random encounter system]()
-3. [Triggering attack only battles in events]()
+1. [Configuring and setting up the random encounters](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Random-encounters-(Battle-triggering)#1-configuring-and-setting-up-the-random-encounters)
+2. [Triggering battles without the random encounter system](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Random-encounters-(Battle-triggering)#2-triggering-battles-without-the-random-encounter-system)
+3. [Triggering attack only battles in events](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Random-encounters-(Battle-triggering)#3-triggering-attack-only-battles-in-events)
