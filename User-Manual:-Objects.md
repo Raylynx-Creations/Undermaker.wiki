@@ -133,8 +133,8 @@ Methods:
 
 - <ins>player_sprite_reset</ins> - **DO NOT MODIFY**: Method used to reset the player's sprite and set the direction it will look at.
 
-Parameters:
-  - <ins>_direction = 0</ins> - **Integer**: Direction the player will be facing, it takes numbers between 0 and 3 inclusive, representing *0 - Down, 1 - Right, 2 - Up, 3 - Left*.
+  - Parameters:
+    - <ins>_direction = 0</ins> - **Integer**: Direction the player will be facing, it takes numbers between 0 and 3 inclusive, representing *0 - Down, 1 - Right, 2 - Up, 3 - Left*.
 - <ins>player_anim_stop</ins> - **DO NOT MODIFY**: Method used to reset the player's sprite's current animation, keeping the direction it's facing, call without parameters.
 
 # Basic overworld objects
