@@ -178,25 +178,38 @@ Properties:
 
 ## obj_battle_bullet - Bullet object
 
+<img width="564" height="302" alt="image" src="https://github.com/user-attachments/assets/8269fb71-d047-4bca-9cd1-dcd2c74688b5" />
 
+a
 
 ## obj_battle_platform - Platform object
 
+<img width="564" height="302" alt="image" src="https://github.com/user-attachments/assets/10e4c038-acfa-4bf8-9398-e16235f2d717" />
 
+a
 
 ## obj_battle_box - Box/Arena object
 
+<img width="564" height="302" alt="image" src="https://github.com/user-attachments/assets/b6af389a-cd77-41f0-8cc8-dfe97189e061" />
 
+a
 
 ## obj_battle_button - Button object
 
+<img width="564" height="302" alt="image" src="https://github.com/user-attachments/assets/ce370090-1db6-46e3-bf35-39ff6bae0ea6" />
 
+a
 
 ## obj_player_battle - Player's soul object
 
+<img width="564" height="302" alt="image" src="https://github.com/user-attachments/assets/23b9aeb7-64e5-4bcf-8239-e9a510574276" />
 
+a
 
 # Special objects
 
 ## obj_renderer - Auxiliar renderer object
 
+<img width="564" height="302" alt="image" src="https://github.com/user-attachments/assets/259f7de3-b763-4181-a5cb-00b4fcfb68dc" />
+
+a
