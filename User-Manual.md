@@ -47,6 +47,10 @@ Of all the objects in the Undermaker engine, the ones you should worry about the
 
 As these are the generic objects that will give shape to everything in the **overworld rooms** (obj_renderer specially works in battles too).
 
+Children from the obj_entity, these object provide basic funcionality on the overworld rooms:
+- [obj_item_box](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual%3A-Objects/_edit#obj_item_box---item-box-object)
+- [obj_save_point](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual%3A-Objects/_edit#obj_save_point---save-point-object)
+
 In battles the objects:
 - [obj_battle_bullet](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_battle_bullet---bullet-object)
 - [obj_battle_platform](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_battle_platform---platform-object)
