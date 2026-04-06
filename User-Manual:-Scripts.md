@@ -54,7 +54,7 @@ a
 
 a
 
-# Util scripts
+# Utility scripts
 
 ## scr_custom_dialog_functions - Custom user made functions/behaviors
 
