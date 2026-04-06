@@ -114,6 +114,7 @@ The most important object of the game, the overworld player object, this object 
 These object has special requirements:
 - Must have a sprite assigned that has a designated amount of subimages to represent all sides the player can look at, the amount of subimages is 4 times the amount specified in the <ins>animation_frames</ins> property, by default it's `subimages_amount/4`, so if you have 4 frames of animation per side, your sprite must have 16 subimages, every group of animation following the order *Down, Right, Up, Left*, like this:
 <img width="670" height="126" alt="image" src="https://github.com/user-attachments/assets/1734af53-c9e3-4bf8-ae81-2dd760a1cf02" />
+
 - This object must always be present at all times, on battles on overworld, the only exception is on the Game Menu, make sure the player is created when exiting the Game Menu.
 
 Properties:
@@ -130,6 +131,7 @@ Properties:
 - <ins>can_open_menu = true</ins> - **Boolean**: Defines if it can open the menu pressing the Menu key (being C or Control key), if false, it can't open the menu, useful for when you are in a persecution scene and shouldn't allow the player to close their menu.
 - <ins>bubble_warning_sprite_index = 0</ins> - **Integer**: Defines the subimage index of the spr_player_bubble_warning_sign sprite to use when entering random encounters, by default there are only 3, so numbers between 0 to 2 inclusive will have different sprites, but you can add more by editing the sprite resource of it.
 <img width="472" height="130" alt="image" src="https://github.com/user-attachments/assets/72c30793-1032-47d6-9207-64567c026cf6" />
+
 - <ins>movement_speed = 6</ins> - **Integer**: Movement speed in pixels the player is able to move (remember it moves the amount every 2 frames as it's replicating a 30 FPS enviroment on a 60 FPS game), the rooms are usually by default 640x480, so 6 is the default speed every 2 frames the player moves in these rooms, if your rooms are 320x240 and just viewing them in double size you might want to change this number to 3 or the number of your licking.
 - <ins>movement_run_speed = 9</ins> - **Integer**: Movement speed in pixels the player is able to move while running (remember it moves the amount every 2 frames as it's replicating a 30 FPS enviroment on a 60 FPS game).
 - <ins>animation_speed = 6</ins> - **Integer**: The animation speed in which the frames of the walking animation change (remember the animation speed is also replicating a 30 FPS enviroment on a 60 FPS game, so the number you place will actually be the double of that, 6 will be actually 12 frames to change frames of the animations).
