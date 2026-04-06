@@ -21,7 +21,7 @@ You will also be working a little bit with *some of the objects*, mainly to know
 
 <img width="287" height="519" alt="image" src="https://github.com/user-attachments/assets/04097260-31a2-4744-82cd-51eb428d3d15" />
 
-The only reason you will be touching the object would be to make inheritance off of them, so you can have a preconfigured object that you need it for something in specific, more will be explained in the [Objects section](#objects).
+The only reason you'd change the objects would be to make inheritance off of them, so that you can use it as a preconfigured preset of an object that you can change for your specific needs, more of that will be explained in the [Objects section](#objects).
 
 > [!NOTE]
 > If at any point in the game the player's HP reaches 0, you die and a Game Over sequence plays out, no matter where you are, if in the middle of a dialog or not, battle or not, you die, keep that in mind when handling the player's health.
@@ -34,9 +34,7 @@ Objects are the core of any Game Maker Studio 2 project, without them there's no
 
 <img width="286" height="495" alt="image" src="https://github.com/user-attachments/assets/fe3d1f02-5269-4eab-82b0-cae26e4595b8" />
 
-A list of objects will be given which you can click on and see more information about them, what properties they contain and how you can use them in the Undermaker engine.
-
-Of all the objects in the Undermaker engine, the ones you should worry about the most are:
+You'll be mainly using these objects in the Undermaker Engine, the ones you need to worry about the most are:
 - [obj_collision](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_collision---collision-object)
 - [obj_entity](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_entity---entity-object)
 - [obj_interaction](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_interaction---interaction-object)
@@ -60,7 +58,7 @@ In battles the objects:
 
 Are the ones that do a lot of interactions when the player is doging an enemy attack, even the buttons have their own way of interacting.
 
-The rest of the objects are just childs of the other objects with their predefined properties, except obj_game, ***DO NOT TOUCH OBJ_GAME UNDER ANY CIRCUMSTANCE IF YOU DON'T KNOW WHAT YOU'RE DOING***, obj_game is the core of the Undermaker engine, the one that coordinates all events in game menus, overworld and battles.
+***DO NOT TOUCH OBJ_GAME UNDER ANY CIRCUMSTANCE IF YOU DON'T KNOW WHAT YOU'RE DOING***, obj_game is the core of the Undermaker engine, the one that coordinates all events in game menus, overworld and battles.
 
 ## Scripts
 
@@ -83,7 +81,7 @@ Battle scripts:
 Overworld scripts:
 - [scr_cell_functions](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_cell_functions---cell-option-behaviors)
 
-Util scripts (Scripts that are useful anywhere on the game, overworld or battle):
+Utility scripts (Scripts that are useful anywhere on the game, overworld or battle):
 - [scr_custom_dialog_functions](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_custom_dialog_functions---custom-user-made-functionsbehaviors)
 - [scr_item_functions](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_item_functions---item-function-behaviors)
 
