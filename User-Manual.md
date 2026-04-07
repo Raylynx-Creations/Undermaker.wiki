@@ -62,7 +62,7 @@ Are the ones that do a lot of interactions when the player is doging an enemy at
 
 ## Scripts
 
-Scripts are the place where code is stored in functions or constructors to do diverse actions in the engine, separated in two sections, the <ins>Custom Stuff</ins> section is the one you will manage, for more advanced stuff and modifying the engine see the [Programmer Manual page](https://github.com/Cezar-Andrade/Undermaker/wiki/Programmer-Manual) as you will be interacting with the <ins>Engine</ins> section to know the ins and outs of the Undermaker engine.
+Scripts are the place to make helper functions and/or constructors, these doing diverse actions throughout the engine, separated in two sections, the <ins>Custom Stuff</ins> section is the one you will manage, for more advanced stuff and modifying the engine see the [Programmer Manual page](https://github.com/Cezar-Andrade/Undermaker/wiki/Programmer-Manual) as you will be interacting with the <ins>Engine</ins> section to know the ins and outs of the Undermaker engine.
 
 <img width="282" height="513" alt="image" src="https://github.com/user-attachments/assets/3826e1b2-d9aa-413d-90c6-150aaf066c32" />
 
@@ -96,16 +96,16 @@ General scripts (Settings, data of the game and helper functions):
 
 ## Functions
 
-Functions although not part of fancy objects that you can drag and drop on rooms or nice looking visuals are the source of important features the engine can trigger like events, battle sequences, random encounter settings and much more.
+Functions although not part of fancy objects that you can drag and drop on rooms or nice looking visuals, are the source of important features the engine can handle like events, battle sequences, random encounter settings and much more.
 
 <img width="769" height="417" alt="image" src="https://github.com/user-attachments/assets/62ebf0bd-f279-4bdb-900e-b585b7853888" />
 
 There's a lot of functions used in different parts of the game, some of them only work on battles, others on overworld and others anywhere and change the settings of the game or trigger stuff.
 
 > [!CAUTION]
-> It is important that you avoid executing functions where they are not meant to be executed, keep overworld functions only when the player is on an overworld room and battle functions only when the player is in battle, not doing so will cause errors, crashes or worse.
+> It is important that you avoid executing functions where they are not meant to be executed, keep overworld functions only when the player is on an overworld room and battle functions only when the player is in battle, not doing so will cause bugs, crashes or worse.
 
-A list of all functions and their intended way of usage can be found in the [User Functions page](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Functions)
+A list of all functions and their intended way of be used can be found in the [User Functions page](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Functions)
 
 # Engine Parts
 
@@ -125,7 +125,7 @@ These are constants and variables that you define to setup the game's initial se
 
 ## Game Menu (Recommended second thing you do when creating your game)
 
-Every game needs a menu, mainly so you can configure settings like fullscreen, size of window, volumes, borders, etc.
+Every game needs a game (or main) menu, so that you can change your settings on the get-go, things like fullscreen, window size, volume, borders, etc.
 
 <img width="974" height="584" alt="image" src="https://github.com/user-attachments/assets/843d3344-8908-4f13-8ec3-7dbfd68c22ce" />
 
@@ -143,17 +143,17 @@ You will be working mainly in the script <ins>scr_game_menu</ins> for all the st
 
 ## Overworld and Player in the Overworld
 
+> [!TIP]
+> Before proceeding, it is recommended you have finished the [Game Menu section](#game-menu) as the game menu sends you to the overworld usually, so you understand the flow of the game.
+
 The overworld is the part players traverse, interact and play with the world you craft, with several interactions, and triggers to various events that flesh out and shape the story you want to tell.
 
 <img width="614" height="453" alt="image" src="https://github.com/user-attachments/assets/c33ceea1-4c1a-4758-b486-d022ee5abca9" />
 
 The overworld is mostly object oriented, so it is recommended you understand the properties and usages of the overworld objects in the [Objects section](#objects).
 
-> [!TIP]
-> Before proceeding, it is recommended you have finished the [Game Menu section](#game-menu) as the game menu sends you to the overworld usually, so you understand the flow of the game.
-
 > [!WARNING]
-> In the overworld there has to be always an <ins>obj_player_overworld</ins> present, even in battles too (although is invisible there), mostly because most interactions and events depend on the player, so make sure the player is always present and never removed, if you need the player removed and such, set its alpha to 0 and make it not collidable.
+> In the overworld there always has to be an ***obj_player_overworld*** instance present, even in battles too (although it's invisible there), mostly because most interactions and events depend on the player, so make sure the player is always present and never removed, if you need the player removed and such, set its alpha to 0 and make it not collidable by setting its ***can_collide*** property to false.
 
 1. [Basics of overworld rooms](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Overworld-and-player-in-the-overworld#1-basics-of-overworld-rooms)
 2. [Properties of the player object](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Overworld-and-player-in-the-overworld#2-properties-of-the-player-object)
@@ -171,7 +171,7 @@ Whenever the player is in their menu, they can see their stats, items in the inv
 So the Cell functions are just functions that execute when the player selects the CELL and selects an option of many, they are found in the <ins>scr_cell_functions</ins>.
 
 > [!IMPORTANT]
-> The CELL options's UI text is located in the <ins>UI texts <language>.json</ins> file as the system requires it so, make sure you use those as well as using the dialogues from the <ins>Dialogues <language>.json</ins> file for translation purposes.
+> The CELL options's UI text is located in the `UI texts <language>.json` file as the system requires it so, make sure you use those as well as using the dialogues from the `Dialogues <language>.json` file for translation purposes.
 
 1. [Setting up the CELL options](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Overworld-‐-Cell-functions-(Player-menu)#1-setting-up-the-cell-options)
 2. [Executing functions/events from CELL options](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Overworld-‐-Cell-functions-(Player-menu)#2-executing-functionsevents-from-cell-options)
@@ -197,14 +197,14 @@ To create different dialogues and trigger different events while a dialog is pla
 
 ## Items
 
-Items are also an important part of Undertale, giving you stats as equippable armor and weapons as well as mainly healing up the HP you lose in battles or other events.
+Items are also an important part of Undertale, giving you stats as equippable armor and weapons as well as mainly healing up the HP you lose through battles or other events.
 
 <img width="451" height="351" alt="image" src="https://github.com/user-attachments/assets/016ab5fc-81b4-4ac1-bf80-8b721316afa8" />   <img width="449" height="312" alt="image" src="https://github.com/user-attachments/assets/e7d88c17-b8e7-4b40-ae21-dd61e12f39b0" />
 
 > [!CAUTION]
 > It is mandatory that for any dialogues, item name, info and more you use in your items, you **add them in the <ins>Item pool <language> text file</ins>** which should contain all the text you will use for your items, this is so you can easily translate stuff in your game later on without having dialog scattered around the code in several parts of your code and also because the engine demands it's there.
 
-Mainly you will edit the script <ins>scr_item_functions</ins> where you will be modifying the existing code to make diverse behaviors on your items that you define and the language text file named <ins>Item pool <language>.json</ins>.
+You'll mainly change the script ***scr_item_functions***, changing existing code to customize the behavior for the items that you define and the language json named `Item pool <language>.json`
 
 1. [Basics of item properties and creation](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Items#1-basics-of-item-properties-and-creation)
 2. [Defining item dialogues and types](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Items#2-defining-item-dialogues-and-types)
@@ -241,27 +241,27 @@ Some other files have a bit more of purpose in them, but it's up to you if you w
 
 ## Battles
 
-Battles are the main mechanic of mostly all RPGs, Undertale is not an exception, battles in Undertale are more complex than the normal RPG ones tho, so let's take a dive in and see how to handle the different parts of the battle!
+Battles are the main mechanic of most RPGs, Undertale is not an exception, battles in Undertale are more complex than your typical RPG, so let's take a dive in and see how to handle the different parts of the battle!
 
 <img width="627" height="472" alt="image" src="https://github.com/user-attachments/assets/a739964e-90fa-48f0-8e42-09cc068216be" />
 
-Battles have various moving parts happening all at once and some in specific moments, it's quite an extensive topic to cover, so it will be covered in their corresponding subsections.
+Battles have various parts that can move all at once during specific moments, it's quite an extensive topic to cover, so it will be covered in their corresponding subsections.
 
 > [!NOTE]
 > There are two types of battles that you can start/create, the main battles which contains enemies and turn based combat, requiring defining all parts of a battle, and the one where the player just dodges one single attack and then goes back to the overworld, which require at least one enemy attack to be defined and optionally a background.
 
 Battles in general follow this cycle:
 1. A battle is triggered to start (either with enemies or just an attack to dodge).
-2. An animation plays out and you enter tha battle room/interface.
+2. An animation plays out and you enter the battle room/interface.
 3. If it's just an attack you dodge and go back to the overworld, otherwise you stay and get a turn to select your action in the buttons (unless the state is changed with an initial function that executes when triggering the battle).
 4. You take your turn performing an action (either ACTing, FIGHTing, FLEEing, etc.)
-5. An event corresponding to the action you perform executes and may involve a mini game, dialog or animation to trigger.
-6. Your turn ends, the enemy gets to say a dialog, if none then the enemy's (or enemies's) attack starts.
+5. An event corresponding to the action you perform executes and may involve a minigame, dialog or animation to trigger.
+6. Your turn ends, the enemy gets to say a dialog, if none then the enemy's or enemies' attack starts.
 7. You dodge and the attack finishes, if the enemy has a dialog it says it and you get your turn back, if not it goes to your turn immediatelly.
 8. If an enemy has a menu attack defined, it triggers it and you are dodging a menu attack while it's your turn now and since it's your turn again the cycle repeats!
 9. The battle cycles through the steps 4 to 8 until either the player dies, flees or the enemies are defeated (by killing them or sparing them), if you're alive you get rewards depending on how many and how you defeated the enemies and go back to the overworld.
 
-This cycle implies many features that you can configure like the <ins>mini games used for the player attacking</ins> a monster, the <ins>dialog result from ACTing</ins> with an enemy, when the <ins>player attempts to FLEE playing an animation</ins> succeding or not, the <ins>attacks of the enemies</ins>, flavour text, etc.
+This cycle implies many features that you can configure like the <ins>minigames used for the player attacking</ins> a monster, the <ins>dialog result from ACTing</ins> with an enemy, when the <ins>player attempts to FLEE playing an animation</ins> succeding or not, the <ins>attacks of the enemies</ins>, flavor text, etc.
 
 It's a lot to cover, more than the overworld, but nonetheless the core of Undertale fangames, every single one of these aspects will be covered in this section, so keep reading!
 
@@ -335,7 +335,7 @@ While making background is not necessary, it's quite easy to make and some funct
 
 ### Random Encounters (Battle Triggering)
 
-While not necessary for you to setup (in case you want to make a full on somewhat of a story telling story without battles or visual novel), you can define specific settings and options to make random encounters, specifying a specific combination of enemies, some specific combination of enemies that cannot appear, number of steps to trigger, maximum number of enemies, minimum number of them, etc.
+While not necessary for you to setup (in case you want to make a full on somewhat of a story telling story without battles, akin to a visual novel), you can define specific settings and options to make random encounters, specifying a specific combination of enemies, some specific combination of enemies that cannot appear, number of steps to trigger, maximum number of enemies, minimum number of them, etc.
 
 <img width="205" height="181" alt="image" src="https://github.com/user-attachments/assets/2cd233be-96f6-436c-b5a4-2495726ef141" />
 
