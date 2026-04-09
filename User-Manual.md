@@ -43,9 +43,9 @@ You'll be mainly using these objects in the Undermaker Engine, the ones you need
 - [obj_renderer](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_renderer---auxiliar-renderer-object)
 - [obj_player_overworld](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_player_overworld---player-object)
 
-As these are the generic objects that will give shape to everything in the **overworld rooms** (obj_renderer specially works in battles too).
+As these are the generic objects that will give shape to everything in the **overworld rooms** (`obj_renderer` specially works in battles too).
 
-Children from the obj_entity, these object provide basic funcionality on the overworld rooms:
+Children from the `obj_entity`, these object provide basic funcionality on the overworld rooms:
 - [obj_item_box](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual%3A-Objects#obj_item_box---item-box-object)
 - [obj_save_point](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual%3A-Objects#obj_save_point---save-point-object)
 
@@ -58,13 +58,13 @@ In battles the objects:
 
 Are the ones that do a lot of interactions when the player is doging an enemy attack, even the buttons have their own way of interacting.
 
-***DO NOT TOUCH OBJ_GAME UNDER ANY CIRCUMSTANCE IF YOU DON'T KNOW WHAT YOU'RE DOING***, obj_game is the core of the Undermaker engine, the one that coordinates all events in game menus, overworld and battles.
+***DO NOT TOUCH OBJ_GAME UNDER ANY CIRCUMSTANCE IF YOU DON'T KNOW WHAT YOU'RE DOING***, `obj_game` is the core of the Undermaker engine, the one that coordinates all events in game menus, overworld and battles.
 
 ## Scripts
 
 Scripts are the place to make helper functions and/or constructors, these doing diverse actions throughout the engine, separated in two sections, the <ins>Custom Stuff</ins> section is the one you will manage, for more advanced stuff and modifying the engine see the [Programmer Manual page](https://github.com/Cezar-Andrade/Undermaker/wiki/Programmer-Manual) as you will be interacting with the <ins>Engine</ins> section to know the ins and outs of the Undermaker engine.
 
-<img width="282" height="513" alt="image" src="https://github.com/user-attachments/assets/3826e1b2-d9aa-413d-90c6-150aaf066c32" />
+<img width="266" height="517" alt="image" src="https://github.com/user-attachments/assets/32f59162-8e28-4d85-b633-ff80e40e4c43" />
 
 A brief explanation and detail on what the scripts contain and how you should use them is detailed in their corresponding section, just click on the script page you want to know more about.
 
@@ -91,6 +91,7 @@ General scripts (Settings, data of the game and helper functions):
 - [scr_game_settings](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_game_settings---game-settings-configuration)
 - [scr_get_texts_functions](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_get_texts_functions---auxiliar-language-text-files-fetching-functions)
 - [scr_initial_save_file_data](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_initial_save_file_data---initial-save-file-configuration)
+- [scr_language_texts](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual%3A-Scripts#scr_language_texts---language-translation)
 - [scr_room_border_ids](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_room_border_ids---room-border-definition)
 - [scr_room_music_ids](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_room_music_ids---overworld-room-music-definition)
 
@@ -109,9 +110,6 @@ A list of all functions and their intended way of be used can be found in the [U
 
 # Engine Parts
 
-> [!WARNING]
-> Before starting, it is important that in the **very first room the game starts on**, you place the <ins>obj_game</ins>, otherwise the engine will not function properly, the engine runs heavily its logic on that object, it's the core of it besides the several scripts's functions it relies on.
-
 ## Game Configuration and Settings (Recommended first thing you do)
 
 These are constants and variables that you define to setup the game's initial settings, game window size in which resolution will be calculated, and more settings that define some aspects of the game.
@@ -119,7 +117,10 @@ These are constants and variables that you define to setup the game's initial se
 <img width="420" height="289" alt="image" src="https://github.com/user-attachments/assets/d856da18-066c-4184-9454-a43d6c3a8d52" />
 
 > [!NOTE]
-> While the settings and configurations may not be many, it is important to name what they do and how these impact the game in their own section.
+> While the settings and configurations may not be many, it is important to name what they do and how these impact the game.
+
+> [!IMPORTANT]
+> In this area you will find some settings corresponding to using different languages in your game, you can find more information about them in the [Languages Script section](#languages-script-and-also-sprites-and-fonts-for-different-languages)
 
 [Game configuration and settings](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Game-configuration-and-settings)
 
@@ -133,7 +134,7 @@ Making a game menu for your fangame is essential, as it's the first thing player
 
 If you don't want to make a menu yet, you have to at least make a simple one so you can access the game and test out stuff that you want to see in your game, or check out how to test your rooms and game without a game menu once you have learned how to make a game menu!
 
-You will be working mainly in the script <ins>scr_game_menu</ins> for all the stuff that can be done with a game menu.
+You will be working mainly in the script `scr_game_menu` for all the stuff that can be done with a game menu.
 
 1. [Basics of how to make a game menu](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Game-menu#1-basics-of-game-menu-properties)
 2. [Making a simple game menu](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Game-menu#2-making-a-simple-game-menu)
@@ -153,7 +154,7 @@ The overworld is the part players traverse, interact and play with the world you
 The overworld is mostly object oriented, so it is recommended you understand the properties and usages of the overworld objects in the [Objects section](#objects).
 
 > [!WARNING]
-> In the overworld there always has to be an ***obj_player_overworld*** instance present, even in battles too (although it's invisible there), mostly because most interactions and events depend on the player, so make sure the player is always present and never removed, if you need the player removed and such, set its alpha to 0 and make it not collidable by setting its ***can_collide*** property to false.
+> In the overworld there always has to be an `obj_player_overworld` instance present, even in battles too (although it's invisible there), mostly because most interactions and events depend on the player, so make sure the player is always present and never removed, if you need the player removed and such, set its alpha to 0 and make it not collidable by setting its `can_collide` property to false.
 
 1. [Basics of overworld rooms](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Overworld-and-player-in-the-overworld#1-basics-of-overworld-rooms)
 2. [Properties of the player object](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Overworld-and-player-in-the-overworld#2-properties-of-the-player-object)
@@ -168,10 +169,10 @@ Whenever the player is in their menu, they can see their stats, items in the inv
 
 <img width="466" height="268" alt="image" src="https://github.com/user-attachments/assets/ca136479-45fc-4a2b-95b2-0c5da1a3afd8" />
 
-So the Cell functions are just functions that execute when the player selects the CELL and selects an option of many, they are found in the <ins>scr_cell_functions</ins>.
+So the Cell functions are just functions that execute when the player selects the CELL and selects an option of many, they are found in the `scr_cell_functions`.
 
 > [!IMPORTANT]
-> The CELL options's UI text is located in the `UI texts <language>.json` file as the system requires it so, make sure you use those as well as using the dialogues from the `Dialogues <language>.json` file for translation purposes.
+> The CELL options's UI text is located in the ui text function of the `scr_language_texts` script, the system requires it to be there, make sure you use that as well as using the dialogues function from the same script for your dialogues too for easy on translation.
 
 1. [Setting up the CELL options](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Overworld-‐-Cell-functions-(Player-menu)#1-setting-up-the-cell-options)
 2. [Executing functions/events from CELL options](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Overworld-‐-Cell-functions-(Player-menu)#2-executing-functionsevents-from-cell-options)
@@ -184,7 +185,7 @@ The dialogues system is an entire separate thing that doesn't depend on Overworl
 <img width="478" height="334" alt="image" src="https://github.com/user-attachments/assets/3b4bced1-35b2-46ad-a22e-48c60ac85857" />
 
 > [!IMPORTANT]
-> This is not really mandatory but it is recommended that for any dialogues you use in the game, you **fetch them from the <ins>Dialogues <language> text file</ins>** which should contain all the dialogues you will use in your game, this is so you can easily translate stuff in your game later on without having dialog scattered around the code in several parts of your code.
+> This is not really mandatory but it is recommended that for any dialogues you use in the game, you **fetch them from the dialogues function from the `scr_language_texts` script** which should contain all the dialogues you will use in your game, this is so you can easily translate stuff in your game later on without having dialog scattered around in several parts of your code.
 
 To create different dialogues and trigger different events while a dialog is playing, as well as other features the dialog system has included in them, dialogues use a variety of <ins>commands</ins> enclosed in **squared brackets []** with specific words and data in them to make the text have different effects and trigger other functions of the game.
 
@@ -193,7 +194,7 @@ To create different dialogues and trigger different events while a dialog is pla
 3. [Usage and manipulation of the dialog system through its exposed functions](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Dialogues-system#3-usage-and-manipulation-of-the-dialog-system-through-its-exposed-functions)
 
 > [!NOTE]
-> The dialogues used in the whole engine use this system, so anywhere where you the engine asks for a dialogue, you can use the commands and dialog functions as long as you use the correct **reference of the dialog system**, which is the <ins>obj_game.dialog</ins> variable.
+> The dialogues used in the whole engine use this system, so anywhere where you the engine asks for a dialogue, you can use the commands and dialog functions as long as you use the correct **reference of the dialog system**, which is the `obj_game.dialog` variable.
 
 ## Items
 
@@ -202,9 +203,9 @@ Items are also an important part of Undertale, giving you stats as equippable ar
 <img width="451" height="351" alt="image" src="https://github.com/user-attachments/assets/016ab5fc-81b4-4ac1-bf80-8b721316afa8" />   <img width="449" height="312" alt="image" src="https://github.com/user-attachments/assets/e7d88c17-b8e7-4b40-ae21-dd61e12f39b0" />
 
 > [!CAUTION]
-> It is mandatory that for any dialogues, item name, info and more you use in your items, you **add them in the <ins>Item pool <language> text file</ins>** which should contain all the text you will use for your items, this is so you can easily translate stuff in your game later on without having dialog scattered around the code in several parts of your code and also because the engine demands it's there.
+> It is mandatory that for any dialogues, item name, info and more you use in your items, you **add them in the item pool function of the `scr_language_texts` script** which should contain all the text you will use for your items, this is so you can easily translate stuff in your game later on without having dialog scattered around in several parts of your code and also because the engine demands it there.
 
-You'll mainly change the script ***scr_item_functions***, changing existing code to customize the behavior for the items that you define and the language json named `Item pool <language>.json`
+You'll mainly change the script `scr_item_functions`, changing existing code to customize the behavior for the items that you define in the item pool function from the `scr_language_texts` script.
 
 1. [Basics of item properties and creation](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Items#1-basics-of-item-properties-and-creation)
 2. [Defining item dialogues and types](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Items#2-defining-item-dialogues-and-types)
@@ -224,20 +225,19 @@ Saving data of the game and settings are handled differently with specific funct
 1. [Saving in-game with save points in overworld](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Saving-progress-and-data-(Settings)#1-saving-in-game-with-save-points-in-overworld)
 2. [Saving game settings from the game menu](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Saving-progress-and-data-(Settings)#2-saving-game-settings-from-the-game-menu)
 
-## Language Text Files
+## Languages Script (and also Sprites and Fonts for different Languages)
 
-While not necessary, the Language Text Files are used in the engine to give an easy way to access text used in the game for translation purposes, all dialogs, UI texts are packed in these files so it is not scattered around in the game and can easily be translated.
+While not necessary, the Languages Script, Sprites and Fonts for different languages are used in the engine to give an easy way to access text (either written or on the sprites themselves) used in the game for translation purposes, all dialogs, UI texts are packed in functions inside this script so it is not scattered around in the game's code and can easily be translated (or exchanged with other sprites in the case of sprites).
 
-<img width="539" height="171" alt="image" src="https://github.com/user-attachments/assets/bf924732-8ec3-41d2-9485-a6aa985b308b" />
+<img width="421" height="366" alt="image" src="https://github.com/user-attachments/assets/4fd5cfa1-d6c6-40cc-88d2-6f063621f836" />
 
-> [!NOTE]
-> Although they are called Language Text Files because they **contain text for the game to display**, these files are in <ins>.json format</ins> actually.
+> [!TIP]
+> Depending on your target language, the fonts may not support the character the language contains, like japenese or russian, so make sure the fonts you use for specific languages are included in the project's resources, you can assign each font to its corresponding language, you don't have to find a font that supports all characters of your target languages.
 
-Some other files have a bit more of purpose in them, but it's up to you if you want to use them for that as well, their main usage is for translating text to other languages so you can add languages to your game easily. 
-
-1. [Basics of the language text files](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Language-text-files#1-basics-of-the-language-text-files)
-2. [UI text language files](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Language-text-files#2-ui-text-language-files)
-3. [Dialogues and Item language text files](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Language-text-files#3-dialogues-and-item-language-text-files)
+1. [Basics of the languages script](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Languages-Script#1-basics-of-the-languages-script)
+2. [UI text language function](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Languages-Script#2-ui-text-language-function)
+3. [Dialogues and Item language functions](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Languages-Script#3-dialogues-and-item-language-functions)
+4. [Setting up Sprites and Fonts for different languages](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Languages-Script#4-setting-up-sprites-and-fonts-for-different-languages)
 
 ## Battles
 
@@ -287,7 +287,7 @@ An enemie poses no threat without attacks! The attacks may vary in many aspects,
 
 To teach you how to make attacks since there's several functions on how you manipulate and handle bullets as well as the dodging area, alongside the many modes the player's soul can have, there will be sections dedicated to each and every single one of those features.
 
-You will be working mainly with the script <ins>scr_enemie_bullets</ins> and <ins>scr_enemie_attacks</ins> for all your enemy bullets and attack creation stuff.
+You will be working with the scripts `scr_enemie_bullets` and `scr_enemie_attacks` for all your enemy bullets and attack creation stuff.
 
 > [!NOTE]
 > If you want to <ins>create more player soul modes</ins>, you will have to mess around with the engine a little bit, check out the [Programmer Manual page](https://github.com/Cezar-Andrade/Undermaker/wiki/Programmer-Manual) for that.
@@ -304,7 +304,7 @@ Player attacks are the little mini games that are used to determinate how potent
 
 <img width="570" height="137" alt="image" src="https://github.com/user-attachments/assets/5cda58d1-b9a2-4040-ac3e-a773c133f8a6" />
 
-You will be working mainly with the script <ins>scr_player_attacks</ins> for all your player attack related stuff.
+You will be working with the script `scr_player_attacks` for all your player attack related stuff.
 
 1. [Basics of player attack properties](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Player-attacks-(FIGHT)#1-basics-of-player-attack-properties)
 2. [Creating a player attack](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Player-attacks-(FIGHT)#2-creating-a-player-attack)
