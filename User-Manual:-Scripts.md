@@ -99,6 +99,10 @@ a
 
 a
 
+## scr_language_texts - Language translation
+
+a
+
 ## scr_room_border_ids - Room border definition
 
 
