@@ -110,6 +110,9 @@ A list of all functions and their intended way of be used can be found in the [U
 
 # Engine Parts
 
+> [!WARNING]
+> Before starting, it is **important that in the very first room the game starts on, you place the `obj_game`**, otherwise the engine will not function properly, the engine runs heavily its logic on that object, it's the core of it besides the several scripts's functions it relies on.
+
 ## Game Configuration and Settings (Recommended first thing you do)
 
 These are constants and variables that you define to setup the game's initial settings, game window size in which resolution will be calculated, and more settings that define some aspects of the game.
