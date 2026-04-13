@@ -58,7 +58,7 @@ In battles the objects:
 
 Are the ones that do a lot of interactions when the player is doging an enemy attack, even the buttons have their own way of interacting.
 
-***DO NOT TOUCH OBJ_GAME UNDER ANY CIRCUMSTANCE IF YOU DON'T KNOW WHAT YOU'RE DOING***, `obj_game` is the core of the Undermaker engine, the one that coordinates all events in game menus, overworld and battles.
+***DO NOT TOUCH `obj_game` UNDER ANY CIRCUMSTANCE IF YOU DON'T KNOW WHAT YOU'RE DOING***, `obj_game` is the core of the Undermaker engine, the one that coordinates all events in game menus, overworld and battles.
 
 ## Scripts
 
