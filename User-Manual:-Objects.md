@@ -35,7 +35,7 @@ Properties:
 - `collision_ids = [0]` - **Array of Integers**: List of collision IDs which the object can collide with, if the ID is not in the list, the collision will be ignored and won't collide with this entity.
 - `can_player_push = false` - **Boolean**: Defines if the player can push this entity (like rocks for a puzzle).
 - `can_entities_push = false` - **Boolean**: Defines if other entities can push this entity (like a chain of rocks pushing each other).
-- `can_push_entities = false` - **Boolean**: Defines if this entity can push other entitites that are have their <ins>can_entities_push</ins> property set to true, if they have it set to false, they will act as a wall instead.
+- `can_push_entities = false` - **Boolean**: Defines if this entity can push other entitites that are have their `can_entities_push` property set to true, if they have it set to false, they will act as a wall instead.
 - `can_overlap = false` - **Boolean**: Defines if other entities that get pushed or placed on top of this entity can overlap on it, staying inside without problems, if false it acts as a wall to them.
 > [!NOTE]
 > If `can_entities_push` is true, it will be pushed around by other entities until it has no valid pushing area, in which the pushing entity will being to overlap with this entity.
@@ -180,19 +180,97 @@ Properties:
 
 <img width="564" height="302" alt="image" src="https://github.com/user-attachments/assets/8269fb71-d047-4bca-9cd1-dcd2c74688b5" />
 
-a
+This is the object enemy attacks consist of mostly, bullets which can interact with the player to damage, heal, and more.
+
+These bullets can behave unique or differently depending on the properties you define in it, and you are given full control on how they move, how they display on the attack and what to do once they hit the player.
+
+> [!IMPORTANT]
+> Bullets created for menu attacks or normal attacks are placed on an array so the system keeps track of them, it's necessary you do use `array_push(_array, _bullet)` to put the bullet in their corresponding array, the functions `battle_get_bullets_array()` and `battle_get_menu_bullets_array()` do give you the reference to the array you need to use for your bullets. If you do not put the bullets on the array, you will have to handle the bullet manually yourself then and some properties may have no effect on the bullet.
+
+> [!NOTE]
+> If you modify the properties on the object itself, they will become the default ones the objects come with when created.
+
+Properties:
+
+- `type = BULLET_TYPE.WHITE` - **Integer (Enum)**: Defines the type of the bullet, it can only accepts numbers/constants from the `BULLET_TYPE` enum: `BULLET_TYPE.WHITE`, `BULLET_TYPE.ORANGE`, `BULLET_TYPE.CYAN`, `BULLET_TYPE.GREEN`, when creating the bullet define this property to change the behavior of your bullet.
+  - White damages on hit.
+  - Orange damages when not moving.
+  - Cyan damages when moving.
+  - Green heals the `damage` amount.
+- `can_damage = true` - **Boolean**: Defines if the bullet can hit the player to damage it (or heal it), if false, the bullet won't do its effect.
+- `damage = 1` - **Integer**: Amount of damage (or heal) the bullet will do on hitting the player, usually you define this amount when creating the bullet on the enemy attack script, check out the [Enemy Attacks and Bullets section](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual#enemy-attacks-and-bullets-menu-attacks-too) of the User Manual.
+  - If the number is 0 the bullet will do nothing but still count as hitting the player, if negative the effect will be reversed, so damage becomes healing and healing becomes damage, but sounds do not change, green bullet will still play the heal sound effect and damaging bullets will play the damaging sound.
+- `mask_to_box = false` - **Boolean**: Defines if the bullet should only be shown inside the box area only, masking it only to appear inside the box.
+- `box_for_mask = inst_battle_box` - **`obj_box` instance**: Defines which `obj_box` object should the bullet use to mask on, so it only appears inside one box at a time.
+- `karma = 1` - **Integer**: Amount of karma the bullet will give when hitting the player regardless of if the bullet causes or not damage to the player.
+  - if the karma is higher than 1, it will be reduced every hit on the player till it reaches 1, more details on how this mechanic works can be found on this [wiki page of Undertale](https://undertale.fandom.com/wiki/Attack_Types#KARMA).
+  - This property must be defined even if the player is not in Karmic Retribution status effect, the bullet will not apply karma if the status effect is not in Karmic Retribution state, can be changed using `battle_set_player_status_effect()`.
+  - Even healing bullets (green type) can apply karma! So make sure to set it to 0 for healing bullets.
+- `persistent = false` - **Boolean**: Defines if the bullet persists after the attack is done, still being active and capable of damaging the player on the menu, these bullets don't form part of menu attacks in the system, these are just lose bullets.
+  - Make sure you take into account this property and the current state the battle is on (using `battle_get_state()`) in its methods to make the bullet behave as you want when attacks are finished and the bullet is still existing.
+
+Methods:
+
+- `step = undefined`: Method that executes *every step* of the game, used to do some game logic on the bullet itself or other objects, it's undefined by default so it does nothing.
+- `before_draw = undefined`: Method that executes every step of the game *before the draw* event, used to draw stuff on screen at the depth level of the bullet, it's undefined by default so it does nothing.
+- `draw = draw_self`: Method that executes every step of the game on the *draw* event, used to draw stuff on screen at the depth level of the bullet, it's undefined by default so it does nothing.
+- `after_draw = undefined`: Method that executes every step of the game *after the draw* event, used to draw stuff on screen at the depth level of the bullet, it's undefined by default so it does nothing.
+- `destroy = undefined`: Method that executes whenever the bullet is destroyed, either by the call of `instance_destroy()` by you or the engine's system, it's undefined by default so it does nothing.
+- `clean_up = undefined`: Method that executes whenever the bullet is destroyed, either by the call of `instance_destroy()` by you or the engine's system, similar to destroy but this one is meant to be called for cleaning up memory and resources, it's undefined by default so it does nothing.
+- `before_hit = undefined`: Method that executes *before the bullet damages the player*, it will do nothing if the `can_damage` property is set to false, it's undefined by default so it does nothing.
+- `after_hit = undefined`: Method that executes *after the bullet damages the player*, it will do nothing if the `can_damage` property is set to false, it's undefined by default so it does nothing.
+- `when_colliding = undefined`: Method that executes whenever the bullet collides with the player, doesn't matter if it damages or not the player, just collide with it, it's undefined by default so it does nothing.
 
 ## obj_battle_platform - Platform object
 
 <img width="564" height="302" alt="image" src="https://github.com/user-attachments/assets/10e4c038-acfa-4bf8-9398-e16235f2d717" />
 
-a
+Platforms are obstacles that can appear on attacks to make platforming challenges when the player has gravity (blue soul) and even make some navigation hazards when on red soul, these platforms can interact with the player in various ways.
+
+> [!NOTE]
+> If you modify the properties on the object itself, they will become the default ones the objects come with when created.
+
+Properties:
+
+- `type = PLATFORM_TYPE.NORMAL` - **Integer (Enum)**: Defines the platform type, it can only accept numbers/constants from the `PLATFORM_TYPE` enum: `PLATFORM_TYPE.NORMAL`, `PLATFORM_TYPE.CONVEYOR`, `PLATFORM_TYPE.TRAMPOLINE`, `PLATFORM_TYPE.STICKY`, when creating the platform define this property to change the behavior of it.
+  - `PLATFORM_TYPE.NORMAL`: It's the default green platform you can stand on as blue soul and stops you from going through in the direction its facing with the red soul.
+  - `PLATFORM_TYPE.CONVEYOR`: Same as the normal type but it has a `conveyor_speed` that slides you across its length every frame if you're touching the side it's facing.
+  - `PLATFORM_TYPE.TRAMPOLINE`: As soon as you touch the side it's facing, this platform will launch you with the `trampoline_pushing_strength` value towards the direction it's facing.
+  - `PLATFORM_TYPE.STICKY`: Same as the normal type, except this one will keep in its surface only allowing you to move along its length until you "fall off" from the sides of this platform.
+- `length = 100` - **Float**: Defines the length of the platform, when creating the platform you can define this property and change it to change its length.
+- `conveyor_speed = 1` - **Float**: Defines the speed at which the conveyor belt will be moving you when you touch its surface, only applies if the platform type is `PLATFORM_TYPE.CONVEYOR`.
+- `trampoline_pushing_strength = 6080/1444` - **Float**:  Defines the strength in pixels at which you will be launched when touching the surface of the platform, only applies if the type is `PLATFORM_TYPE.TRAMPOLINE` (the number assigned by default comes from calculations with the blue soul physics `2*max_jump_height/power(max_air_time, 2)*max_air_time`, where `max_jump_height = 80` and `max_air_time = 38`).
+- `fragile = {` - **Struct**: Defines data about the platform's fragility, you can set all these properties when creating the platform:
+  - `duration_time: 0` - **Integer**: Time in frames per second (remember by default the game runs on 60 FPS) the platform takes to fall off/disappear when it is touched.
+  - `respawn_time: 90` - **Integer**: Time in frames per second (remember by default the game runs on 60 FPS) the platform takes to respawn and be interactible again, this value is taken in account only if `respawn` is true.
+  - `respawn: true` - **Boolean**: Defines if the platform can respawn again after it has disappeared, if false, the platform will only be a 1 time use.
+- `}`
+
+Methods:
+
+- `step = undefined`: Method that executes *every step* of the game, used to do some game logic on the bullet itself or other objects, it's undefined by default so it does nothing.
+- `destroy = undefined`: Method that executes whenever the platform is destroyed, either by the call of `instance_destroy()` by you or the engine's system, it's undefined by default so it does nothing.
+- `is_collidable` - **DO NOT MODIFY**: Method that you can call to check if the platform can be collided with, *returns true or false*.
 
 ## obj_battle_box - Box/Arena object
 
 <img width="564" height="302" alt="image" src="https://github.com/user-attachments/assets/b6af389a-cd77-41f0-8cc8-dfe97189e061" />
 
-a
+The battle box is the place where the player can navigate and dodge attacks, multiple areas of dodging can be created and placed close so the battle boxes merge with each other and make dynamic areas while the player is dodging bullets.
+
+> [!NOTE]
+> If you modify the properties on the object itself, they will become the default ones the objects come with when created.
+
+Properties:
+
+- `type = BATTLE_BOX_TYPE.NORMAL` - **Integer (Enum)**: `NORMAL`, `HOLE`, `MERGE`
+- `resize_speed = 20` - **Real**:
+- `movement_speed = 10` - **Real**:
+- `rotation_speed = 5` - **Real**:
+- `box_fill_color = c_black` - **Integer (Color)**:
+- `box_fill_alpha = 1` - **Real**:
+
+Methods that manipulate the box can be found in the [Battle Functions page](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Functions#battle-functions) of the User Manual, have in mind that you can create multiple boxes so most of the functions will require you to pass the box reference (by default they pass the `inst_battle_box` reference, the main box of the battle room).
 
 ## obj_battle_button - Button object
 
@@ -200,11 +278,42 @@ a
 
 a
 
+Properties:
+
+- `button_type = BUTTON.FIGHT` - **Integer (Enum)**:
+- `heart_button_position_x = -39` - **Real**:
+- `heart_button_position_y = 0` - **Real**:
+
+Methods:
+
+- `interaction = undefined`:
+
 ## obj_player_battle - Player's soul object
 
 <img width="564" height="302" alt="image" src="https://github.com/user-attachments/assets/23b9aeb7-64e5-4bcf-8239-e9a510574276" />
 
 a
+
+Properties:
+
+- `movement_speed = 2` - **Real**: Defines the speed of the player's soul in battle, usually is 2 pixels per frame (the game by default runs on 60 FPS).
+- `trail = false` - **Boolean**: Flag that defines if draw or not a trail for the player's soul, you can also use `player_set_trail()` function too to set and modify the flag on other places of the engine.
+- `gravity_data = {` - **Struct**: Defines data about the player's blue soul mode, set these up on the `obj_player_battle` itself to modify them as there are no functions to change this behavior, you can change them directly changing the properties in code accessing the correct references:
+  - `allowed_angle_range_to: {` - **Struct**:
+    - `grip: 20` - **Real**:
+    - `jump: 40` - **Real**:
+    - `bonk: 45` - **Real**:
+  - `}`
+  - `movement: {` - **Struct**:
+    - `direction_change_time: 4` - **Integer**
+  - `}`
+  - `jump: {` - **Struct**:
+    - `duration: 38` - **Integer**:
+    - `max_height: 80` - **Real**:
+  - `}`
+- `}`
+
+Methods that manipulate the player's soul in battles can be found in the [Battle Functions page](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Functions#battle-functions) of the User Manual.
 
 # Special objects
 
@@ -213,3 +322,12 @@ a
 <img width="564" height="302" alt="image" src="https://github.com/user-attachments/assets/259f7de3-b763-4181-a5cb-00b4fcfb68dc" />
 
 a
+
+> [!NOTE]
+> This object has no properties, you can define any that you need for your rendering purposes, technically this object can also run logic by its own because of the step method it can run, while it is not recommended it is a thing you can do.
+
+Methods:
+
+- `step = undefined`:
+- `draw = undefined`:
+- `clean_up = undefined`:
