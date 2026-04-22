@@ -267,7 +267,7 @@ All battle boxes can have any shape by defining a list of points that represents
 > The boxes polygonal forms should not have crossing edges, the system was not made to handle such cases.
 
 > [!IMPORTANT]
-> In battles there's always one battle box that's called `inst_battle_box`, this one must always remain on battles and never deleted, you can modify properties of it like any other box, but this one everytime an attack ends doesn't get removed but its `depth`, `image_angle` (rotation) and `type` properties gets reset to `200`, `0` and `BATTLE_BOX_TYPE.NORMAL` respectively, its polygon points get reset as well to shape a normal box again and its position gets reset as well to where it belongs.
+> In battles there's always one battle box that's called `inst_battle_box`, this one must always remain on battles and never deleted, you can modify properties of it like any other box, but this one everytime an attack ends doesn't get removed but its `depth`, `rotation` (not directly `image_angle` property) and `type` properties gets reset to `200`, `0` and `BATTLE_BOX_TYPE.NORMAL` respectively, its polygon points get reset as well to shape a normal box again and its position (not directly `x` or `y` properties) gets reset as well to where it belongs.
 
 > [!NOTE]
 > If you modify the properties on the object itself, they will become the default ones for the objects when created.
@@ -291,26 +291,34 @@ Methods that manipulate the box can be found in the [Battle Functions page](http
 
 <img width="564" height="302" alt="image" src="https://github.com/user-attachments/assets/ce370090-1db6-46e3-bf35-39ff6bae0ea6" />
 
-a
+Buttons are the objects that the player navigates when it's their turn and select diverse options in battle, these buttons can be selected as well while the player is dodging and when interacting with them it can trigger a function to do diverse stuff (only while the player is dodging an attack), buttons can be moved around in battle, changed sized, etc.
+
+> [!NOTE]
+> Buttons deselect on specific states, they don't always deselect when the player is no longer colliding with them, the states it deselects on are: `BATTLE_STATE.PLAYER_BUTTONS`, `BATTLE_STATE.PLAYER_DIALOG_RESULT`, `BATTLE_STATE.ENEMY_DIALOG`, `BATTLE_STATE.ENEMY_ATTACK` and `BATTLE_STATE.TURN_END`.
 
 Properties:
 
-- `button_type = BUTTON.FIGHT` - **Integer (Enum)**:
-- `interaction_key = "confirm"` - **String**:
-- `can_interact ` - **Boolean**:
-- `can_select` - **Boolean**:
-- `heart_button_position_x = -39` - **Real**:
-- `heart_button_position_y = 0` - **Real**:
+- `button_type = BUTTON.FIGHT` - **Integer (Enum)**: Defines the type of button it is, it's used for displaying the subimage sprite it will show, you can give it a number corresponding to the different type of button it is, it's recommended you use a Enum for this which already is created for you in `scr_game_constants` script.
+  - If you want to add your own custom buttons you need to add them to the `spr_player_buttons` sprite resource of the project in the order you define them as constants, since their number defines the position of the subimage, so 1 corresponding to both the first two subimages, and so on.
+<img width="436" height="167" alt="image" src="https://github.com/user-attachments/assets/56aee316-260a-487d-a846-a82e01607c64" />
+<img width="599" height="105" alt="image" src="https://github.com/user-attachments/assets/83351395-5f86-44d7-99e4-b56c3b08bdac" />
+
+- `interaction_key = "confirm"` - **String**: Defines the key you can use to trigger the `interaction` method property only when dodging attacks and the player is colliding with the button, **it can only be "confirm", "cancel", "menu" or a single character between "" so an `ord()` function can parse it for use**.
+- `can_interact = true` - **Boolean**: Defines if the player can interact with the button while dodging attacks, executing the `interaction` method using the `interaction_key` defined.
+- `can_select = true` - **Boolean**: Defines if the animation of the button being selected plays whenever the player is colliding with the button, this applies at any moment in battles, so while it's the player's turn you can make a button not select or change sprite, useful if you want to make specific animation perhaps.
+- `heart_button_position_x = -39` - **Real**: Defines the X position relative to the button's X position the player is gonna be positionated when the player is selecting the button while its their turn.
+- `heart_button_position_y = 0` - **Real**: Defines the Y position relative to the button's Y position the player is gonna be positionated when the player is selecting the button while its their turn.
 
 Methods:
 
-- `interaction = undefined`:
+- `interaction = undefined`: Method that executes whenever the player presses the interaction key defined touching the button object whle it's dodging an attack, it's undefined by default so it does nothing.
+- `step = undefined`: Method that executes *every step* of the game, used to do some game logic on the button itself or other objects, it's undefined by default so it does nothing.
 
 ## obj_player_battle - Player's soul object
 
 <img width="564" height="302" alt="image" src="https://github.com/user-attachments/assets/23b9aeb7-64e5-4bcf-8239-e9a510574276" />
 
-a
+This is the object that the player controls, the soul representation that dodges attacks and manages varios soul modes to make battles happen, this object should never be destroyed from battle rooms as the system requires it.
 
 Properties:
 
@@ -318,18 +326,18 @@ Properties:
 - `trail = false` - **Boolean**: Flag that defines if draw or not a trail for the player's soul, you can also use `player_set_trail()` function too to set and modify the flag on other places of the engine.
 - `box_depth = inst_battle_box.depth` - **Integer**: Defines the `depth` of the boxes and the `box_depth` of the bullets that the player can collide and interact with, if the `depth` or `box_depth` aren't the same number as the player's `box_depth`, then it ignores collision.
   - This doesn't affect rendering, so you can use `depth` independently from `box_depth`.
-- `gravity_data = {` - **Struct**: Defines data about the player's blue soul mode, set these up on the `obj_player_battle` itself to modify them as there are no functions to change this behavior, you can change them directly changing the properties in code accessing the correct references:
-  - `allowed_angle_range_to: {` - **Struct**:
-    - `grip: 20` - **Real**:
-    - `jump: 40` - **Real**:
-    - `bonk: 45` - **Real**:
+- `gravity_data = {` - **Struct**: Defines data about the player's gravity soul mode, set these up on the `obj_player_battle` itself to modify them as there are no functions to change this behavior, you can change directly the properties in code accessing the correct references:
+  - `allowed_angle_range_to: {` - **Struct**: This struct defines the angle ranges collisions are considered floor, ceiling or surfaces from which you can jump of, they work on any direction the gravity soul's gravity is on.
+    - `grip: 20` - **Real**: Defines the range of angle from 90 degrees (up direction when gravity is down, the default) where the collisions are considered floors, meaning you won't slide down from them like walls, for example 20 makes it so the range of 70-110 degrees surfaces don't make the player slide down them, if set to 0 even a slight slope of 1 degree can cause the player to slide down very slowly.
+    - `jump: 40` - **Real**: Defines the range of angle from 90 degrees (up direction when gravity is down, the default) where the collisions are valid to jump from, so even if you're sliding down them you will be able to jump from them.
+    - `bonk: 45` - **Real**: Defines the range of angle from 270 degrees (down direction when gravity is down, the default) where the collisions are considered ceilings and make you lose all your momentum (even reflecting it), otherwise they are considered walls and player slides from them.
   - `}`
-  - `movement: {` - **Struct**:
-    - `direction_change_time: 4` - **Integer**:
+  - `movement: {` - **Struct**: This struct contains data about movement of the orange soul mode which is included on the gravity soul.
+    - `direction_change_time: 4` - **Integer**: This indicates how many frames it takes for the orange soul to fully change direction.
   - `}`
-  - `jump: {` - **Struct**:
-    - `duration: 38` - **Integer**:
-    - `max_height: 80` - **Real**:
+  - `jump: {` - **Struct**: This struct contains data about how high can the gravity soul jump and how long the jump lasts.
+    - `duration: 38` - **Integer**: Defines how many frames does the jump last.
+    - `max_height: 80` - **Real**: Defines the maximum height in pixels the soul can jump from where it started the jump.
   - `}`
 - `}`
 
@@ -341,13 +349,13 @@ Methods that manipulate the player's soul in battles can be found in the [Battle
 
 <img width="564" height="302" alt="image" src="https://github.com/user-attachments/assets/259f7de3-b763-4181-a5cb-00b4fcfb68dc" />
 
-a
+This object is an auxiliar that is even used in the engine to perform drawing operations at specific depth levels that no object can cover without interfering with other object's depth drawing, its main purpose is to draw stuff on screen, you manage these objects manually yourself.
 
 > [!NOTE]
 > This object has no properties, you can define any that you need for your rendering purposes, technically this object can also run logic by its own because of the step method it can run, while it is not recommended it is a thing you can do.
 
 Methods:
 
-- `step = undefined`:
-- `draw = undefined`:
-- `clean_up = undefined`:
+- `step = undefined`: Method that executes *every step* of the game, used to do some game logic on the renderer itself or other objects, it's undefined by default so it does nothing.
+- `draw = undefined`: Method that executes every step of the game on the *draw* event, used to draw stuff on screen at the depth level of the renderer, it's undefined by default so it does nothing.
+- `clean_up = undefined`: Method that executes whenever the renderer is destroyed, either by the call of `instance_destroy()` by you or the engine's system, this one is meant to be called for cleaning up memory and resources, it's undefined by default so it does nothing.
