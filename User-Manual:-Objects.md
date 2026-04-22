@@ -200,6 +200,9 @@ Properties:
 - `can_damage = true` - **Boolean**: Defines if the bullet can hit the player to damage it (or heal it), if false, the bullet won't do its effect.
 - `damage = 1` - **Integer**: Amount of damage (or heal) the bullet will do on hitting the player, usually you define this amount when creating the bullet on the enemy attack script, check out the [Enemy Attacks and Bullets section](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual#enemy-attacks-and-bullets-menu-attacks-too) of the User Manual.
   - If the number is 0 the bullet will do nothing but still count as hitting the player, if negative the effect will be reversed, so damage becomes healing and healing becomes damage, but sounds do not change, green bullet will still play the heal sound effect and damaging bullets will play the damaging sound.
+- `box_depth = inst_battle_box.depth` - **Integer**: Defines the logical depth of the bullet, if the player shares the same number in its `box_depth` property, this bullet can collide with the player then, otherwise it doesn't collide with it (therefor can't cause damage or healing), by defaul it uses the original box's depth.
+  - `box_depth` is meant to be used so when the player is on a box of the same depth as this bullet's box_depth, so it can damage them, can be used on pair with `mask_to_box` and `box_for_mask` properties.
+  - This doesn't affect rendering, so you can use `depth` independently from `box_depth`.
 - `mask_to_box = false` - **Boolean**: Defines if the bullet should only be shown inside the box area only, masking it only to appear inside the box.
 - `box_for_mask = inst_battle_box` - **`obj_box` instance**: Defines which `obj_box` object should the bullet use to mask on, so it only appears inside one box at a time.
 - `karma = 1` - **Integer**: Amount of karma the bullet will give when hitting the player regardless of if the bullet causes or not damage to the player.
@@ -256,19 +259,31 @@ Methods:
 
 <img width="564" height="302" alt="image" src="https://github.com/user-attachments/assets/b6af389a-cd77-41f0-8cc8-dfe97189e061" />
 
-The battle box is the place where the player can navigate and dodge attacks, multiple areas of dodging can be created and placed close so the battle boxes merge with each other and make dynamic areas while the player is dodging bullets.
+The battle box is the place where the player can navigate and dodge attacks, multiple areas of dodging can be created and placed close so the battle boxes merge with each other or carve out holes, making dynamic areas while the player is dodging bullets, you can even place the player outside them and they can be obstacles that push you around.
+
+All battle boxes can have any shape by defining a list of points that represents the box's form using the function `battle_set_box_polygon_points`.
+
+> [!WARNING]
+> The boxes polygonal forms should not have crossing edges, the system was not made to handle such cases.
+
+> [!IMPORTANT]
+> In battles there's always one battle box that's called `inst_battle_box`, this one must always remain on battles and never deleted, you can modify properties of it like any other box, but this one everytime an attack ends doesn't get removed but its `depth`, `image_angle` (rotation) and `type` properties gets reset to `200`, `0` and `BATTLE_BOX_TYPE.NORMAL` respectively, its polygon points get reset as well to shape a normal box again and its position gets reset as well to where it belongs.
 
 > [!NOTE]
-> If you modify the properties on the object itself, they will become the default ones the objects come with when created.
+> If you modify the properties on the object itself, they will become the default ones for the objects when created.
 
 Properties:
 
-- `type = BATTLE_BOX_TYPE.NORMAL` - **Integer (Enum)**: `NORMAL`, `HOLE`, `MERGE`
-- `resize_speed = 20` - **Real**:
-- `movement_speed = 10` - **Real**:
-- `rotation_speed = 5` - **Real**:
-- `box_fill_color = c_black` - **Integer (Color)**:
-- `box_fill_alpha = 1` - **Real**:
+- `type = BATTLE_BOX_TYPE.NORMAL` - **Integer (Enum)**: Defines the type of battle box, it can be one of three values: `BATTLE_BOX_TYPE.NORMAL`, `BATTLE_BOX_TYPE.HOLE`, `BATTLE_BOX_TYPE.MERGE`.
+  - `BATTLE_BOX_TYPE.NORMAL` is the default type that has no special properties, just a container for the player to be inside or outside so it collides with the walls.
+  - `BATTLE_BOX_TYPE.MERGE` is the type that can combine areas with any other shape of the same type or `BATTLE_BOX_TYPE.NORMAL` type ones too, their areas unite when intersecting.
+  - `BATTLE_BOX_TYPE.HOLE` is the type that carves holes onto the other two type of boxes, they do nothing if they are not overlapping parts of the other two types of boxes and therefor have no collision, they are meant to be used in combination with other types of boxes.
+- `resize_speed = 20` - **Real**: Defines the amount of pixels the box will change size every frame to reach a target size set by `battle_resize_box` function.
+- `movement_speed = 5` - **Real**: Defines the amount of pixels the box will move every frame to reach a target position set by `battle_move_box` or `battle_move_box_to` functions.
+- `rotation_speed = 5` - **Real**: Defines the amount of degrees the box will rotate every frame to reach a target rotation set by `battle_rotation_box_to` or `battle_rotate_box` functions.
+- `box_fill_color = c_black` - **Integer (Color)**: Defines the color of the inside part of the box, by default it's black, although in Undertale it's transparent.
+- `box_fill_alpha = 1` - **Real**: Defines the transparency of the inside part of the box, by default it's fully visible, although in Undertale it's transparent so it's 0 actually.
+- `depth = 200` - **Integer**: This is a built-in variable of Game Maker Studio 2 objects, that determinates the depth of its drawing, by default it's 200, but the reason it's mentioned here is to mention that this depth determinates if it interacts with other boxes, only boxes that are on the same depth will interact with it and if their types allow it, you can change it manually on battles but it's recommended you use the `battle_set_box_depth` function.
 
 Methods that manipulate the box can be found in the [Battle Functions page](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Functions#battle-functions) of the User Manual, have in mind that you can create multiple boxes so most of the functions will require you to pass the box reference (by default they pass the `inst_battle_box` reference, the main box of the battle room).
 
@@ -281,6 +296,9 @@ a
 Properties:
 
 - `button_type = BUTTON.FIGHT` - **Integer (Enum)**:
+- `interaction_key = "confirm"` - **String**:
+- `can_interact ` - **Boolean**:
+- `can_select` - **Boolean**:
 - `heart_button_position_x = -39` - **Real**:
 - `heart_button_position_y = 0` - **Real**:
 
@@ -298,6 +316,8 @@ Properties:
 
 - `movement_speed = 2` - **Real**: Defines the speed of the player's soul in battle, usually is 2 pixels per frame (the game by default runs on 60 FPS).
 - `trail = false` - **Boolean**: Flag that defines if draw or not a trail for the player's soul, you can also use `player_set_trail()` function too to set and modify the flag on other places of the engine.
+- `box_depth = inst_battle_box.depth` - **Integer**: Defines the `depth` of the boxes and the `box_depth` of the bullets that the player can collide and interact with, if the `depth` or `box_depth` aren't the same number as the player's `box_depth`, then it ignores collision.
+  - This doesn't affect rendering, so you can use `depth` independently from `box_depth`.
 - `gravity_data = {` - **Struct**: Defines data about the player's blue soul mode, set these up on the `obj_player_battle` itself to modify them as there are no functions to change this behavior, you can change them directly changing the properties in code accessing the correct references:
   - `allowed_angle_range_to: {` - **Struct**:
     - `grip: 20` - **Real**:
@@ -305,7 +325,7 @@ Properties:
     - `bonk: 45` - **Real**:
   - `}`
   - `movement: {` - **Struct**:
-    - `direction_change_time: 4` - **Integer**
+    - `direction_change_time: 4` - **Integer**:
   - `}`
   - `jump: {` - **Struct**:
     - `duration: 38` - **Integer**:
