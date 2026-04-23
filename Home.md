@@ -26,7 +26,7 @@ blablabla I have no reason x3 (I will come up with a reason I swear)
 
 If you're new to Undermaker follow this guide to get you started with a simple tutorial on how to get the template running on Game Maker Studio 2 and start making Undertale fangames!
 
-[Get Started with Undermaker page](https://github.com/Cezar-Andrade/Undermaker/wiki/Getting-Started-with-Undermaker)
+[Get Started with Undermaker page](https://github.com/Raylynx-Creations/Undermaker/wiki/Getting-Started-with-Undermaker)
 
 ## Undermaker engine reference
 
@@ -36,7 +36,7 @@ This section contains all the information, functions and documentation on how to
 
 Make sure that you have the template running already in your Game Maker Studio 2, visit [Getting started with Undermaker!](#get-started-with-undermaker)
 
-[User Manual page](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual)
+[User Manual page](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual)
 
 ### Programmer manual
 
@@ -45,4 +45,4 @@ This section details and explains how the various parts and systems of Undermake
 > [!TIP]
 > Knowledge in using Game Maker Studio 2 and its language is recommended for you to not have trouble understanding how the whole engine works or get errors editing the source code of Undermaker.
 
-[Programmer Manual page](https://github.com/Cezar-Andrade/Undermaker/wiki/Programmer-Manual)
+[Programmer Manual page](https://github.com/Raylynx-Creations/Undermaker/wiki/Programmer-Manual)
