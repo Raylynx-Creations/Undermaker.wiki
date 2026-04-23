@@ -160,7 +160,7 @@ The properties and methods of this object are the same as the [entity object](#o
 
 Properties:
 
-- `box_inventory_id = 0` - **Integer**: This is the ID of the Box list of items that the box is connected to, there can be more than one item box list, check out [Game configuration and settings](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Game-configuration-and-settings) for more information on it, defaults to 0, the main box.
+- `box_inventory_id = 0` - **Integer**: This is the ID of the Box list of items that the box is connected to, there can be more than one item box list, check out [Game configuration and settings](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Game-configuration-and-settings) for more information on it, defaults to 0, the main box.
 
 ## obj_save_point - Save point object
 
