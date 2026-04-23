@@ -11,7 +11,7 @@ In this manual you will find all the necessary information about how to handle U
 
 Each feature will be explained in detail in its corresponding page, this manual serves as a reference to access them all so you know what this engine is capable of by default and where to find them.
 
-If a specific feature that you're looking for is not found in this manual, most likely the engine doesn't support it, you will have to edit the source code of it to implement the features that you want to add into your Undertale fangame, more information on how to do that is in the [Programmer Manual page](https://github.com/Cezar-Andrade/Undermaker/wiki/Programmer-Manual).
+If a specific feature that you're looking for is not found in this manual, most likely the engine doesn't support it, you will have to edit the source code of it to implement the features that you want to add into your Undertale fangame, more information on how to do that is in the [Programmer Manual page](https://github.com/Raylynx-Creations/Undermaker/wiki/Programmer-Manual).
 
 As a user on the engine you will mainly only work with the <ins>**Custom Stuff**</ins> section found in the <ins>**Scripts**</ins> group in the resource tree of Game Maker Studio 2 of the Undermaker engine.
 
@@ -35,26 +35,26 @@ Objects are the core of any Game Maker Studio 2 project, without them there's no
 <img width="286" height="495" alt="image" src="https://github.com/user-attachments/assets/fe3d1f02-5269-4eab-82b0-cae26e4595b8" />
 
 You'll be mainly using these objects in the Undermaker Engine, the ones you need to worry about the most are:
-- [obj_collision](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_collision---collision-object)
-- [obj_entity](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_entity---entity-object)
-- [obj_interaction](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_interaction---interaction-object)
-- [obj_spawn_point](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_spawn_point---spawn-point-object)
-- [obj_trigger](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_trigger---trigger-object)
-- [obj_renderer](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_renderer---auxiliar-renderer-object)
-- [obj_player_overworld](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_player_overworld---player-object)
+- [obj_collision](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Objects#obj_collision---collision-object)
+- [obj_entity](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Objects#obj_entity---entity-object)
+- [obj_interaction](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Objects#obj_interaction---interaction-object)
+- [obj_spawn_point](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Objects#obj_spawn_point---spawn-point-object)
+- [obj_trigger](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Objects#obj_trigger---trigger-object)
+- [obj_renderer](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Objects#obj_renderer---auxiliar-renderer-object)
+- [obj_player_overworld](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Objects#obj_player_overworld---player-object)
 
 As these are the generic objects that will give shape to everything in the **overworld rooms** (`obj_renderer` specially works in battles too).
 
 Children from the `obj_entity`, these object provide basic funcionality on the overworld rooms:
-- [obj_item_box](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual%3A-Objects#obj_item_box---item-box-object)
-- [obj_save_point](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual%3A-Objects#obj_save_point---save-point-object)
+- [obj_item_box](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual%3A-Objects#obj_item_box---item-box-object)
+- [obj_save_point](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual%3A-Objects#obj_save_point---save-point-object)
 
 In battles the objects:
-- [obj_battle_bullet](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_battle_bullet---bullet-object)
-- [obj_battle_platform](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_battle_platform---platform-object)
-- [obj_battle_box](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_battle_box---boxarena-object)
-- [obj_battle_button](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_battle_button---button-object)
-- [obj_player_battle](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Objects#obj_player_battle---players-soul-object)
+- [obj_battle_bullet](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Objects#obj_battle_bullet---bullet-object)
+- [obj_battle_platform](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Objects#obj_battle_platform---platform-object)
+- [obj_battle_box](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Objects#obj_battle_box---boxarena-object)
+- [obj_battle_button](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Objects#obj_battle_button---button-object)
+- [obj_player_battle](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Objects#obj_player_battle---players-soul-object)
 
 Are the ones that do a lot of interactions when the player is doging an enemy attack, even the buttons have their own way of interacting.
 
@@ -62,38 +62,38 @@ Are the ones that do a lot of interactions when the player is doging an enemy at
 
 ## Scripts
 
-Scripts are the place to make helper functions and/or constructors, these doing diverse actions throughout the engine, separated in two sections, the <ins>Custom Stuff</ins> section is the one you will manage, for more advanced stuff and modifying the engine see the [Programmer Manual page](https://github.com/Cezar-Andrade/Undermaker/wiki/Programmer-Manual) as you will be interacting with the <ins>Engine</ins> section to know the ins and outs of the Undermaker engine.
+Scripts are the place to make helper functions and/or constructors, these doing diverse actions throughout the engine, separated in two sections, the <ins>Custom Stuff</ins> section is the one you will manage, for more advanced stuff and modifying the engine see the [Programmer Manual page](https://github.com/Raylynx-Creations/Undermaker/wiki/Programmer-Manual) as you will be interacting with the <ins>Engine</ins> section to know the ins and outs of the Undermaker engine.
 
 <img width="266" height="517" alt="image" src="https://github.com/user-attachments/assets/32f59162-8e28-4d85-b633-ff80e40e4c43" />
 
 A brief explanation and detail on what the scripts contain and how you should use them is detailed in their corresponding section, just click on the script page you want to know more about.
 
 Battle scripts:
-- [scr_battle_backgrounds](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_battle_backgrounds---battle-backgrounds)
-- [scr_random_encounter](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_random_encounter---random-encounter-functions)
-- [scr_enemies](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_enemies---enemies)
-- [scr_enemie_attacks](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_enemie_attacks---enemy-normal-attacks)
-- [scr_enemie_bullets](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_enemie_bullets---enemy-bullet-behaviors)
-- [scr_menu_attacks](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_menu_attacks---enemy-menu-attacks)
-- [scr_flee_events](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_flee_events---flee-events)
-- [scr_player_attacks](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_player_attacks---player-attacks)
+- [scr_battle_backgrounds](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Scripts#scr_battle_backgrounds---battle-backgrounds)
+- [scr_random_encounter](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Scripts#scr_random_encounter---random-encounter-functions)
+- [scr_enemies](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Scripts#scr_enemies---enemies)
+- [scr_enemie_attacks](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Scripts#scr_enemie_attacks---enemy-normal-attacks)
+- [scr_enemie_bullets](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Scripts#scr_enemie_bullets---enemy-bullet-behaviors)
+- [scr_menu_attacks](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Scripts#scr_menu_attacks---enemy-menu-attacks)
+- [scr_flee_events](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Scripts#scr_flee_events---flee-events)
+- [scr_player_attacks](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Scripts#scr_player_attacks---player-attacks)
 
 Overworld scripts:
-- [scr_cell_functions](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_cell_functions---cell-option-behaviors)
+- [scr_cell_functions](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Scripts#scr_cell_functions---cell-option-behaviors)
 
 Utility scripts (Scripts that are useful anywhere on the game, overworld or battle):
-- [scr_custom_dialog_functions](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_custom_dialog_functions---custom-user-made-functionsbehaviors)
-- [scr_item_functions](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_item_functions---item-function-behaviors)
+- [scr_custom_dialog_functions](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Scripts#scr_custom_dialog_functions---custom-user-made-functionsbehaviors)
+- [scr_item_functions](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Scripts#scr_item_functions---item-function-behaviors)
 
 General scripts (Settings, data of the game and helper functions):
-- [scr_game_constants](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_game_constants---game-constant-configuration)
-- [scr_game_menu](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_game_menu---game-menu)
-- [scr_game_settings](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_game_settings---game-settings-configuration)
-- [scr_get_texts_functions](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_get_texts_functions---auxiliar-language-text-files-fetching-functions)
-- [scr_initial_save_file_data](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_initial_save_file_data---initial-save-file-configuration)
-- [scr_language_texts](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual%3A-Scripts#scr_language_texts---language-translation)
-- [scr_room_border_ids](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_room_border_ids---room-border-definition)
-- [scr_room_music_ids](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Scripts#scr_room_music_ids---overworld-room-music-definition)
+- [scr_game_constants](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Scripts#scr_game_constants---game-constant-configuration)
+- [scr_game_menu](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Scripts#scr_game_menu---game-menu)
+- [scr_game_settings](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Scripts#scr_game_settings---game-settings-configuration)
+- [scr_get_texts_functions](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Scripts#scr_get_texts_functions---auxiliar-language-text-files-fetching-functions)
+- [scr_initial_save_file_data](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Scripts#scr_initial_save_file_data---initial-save-file-configuration)
+- [scr_language_texts](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual%3A-Scripts#scr_language_texts---language-translation)
+- [scr_room_border_ids](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Scripts#scr_room_border_ids---room-border-definition)
+- [scr_room_music_ids](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Scripts#scr_room_music_ids---overworld-room-music-definition)
 
 ## Functions
 
@@ -106,7 +106,7 @@ There's a lot of functions used in different parts of the game, some of them onl
 > [!CAUTION]
 > It is important that you avoid executing functions where they are not meant to be executed, keep overworld functions only when the player is on an overworld room and battle functions only when the player is in battle, not doing so will cause bugs, crashes or worse.
 
-A list of all functions and their intended way of be used can be found in the [User Functions page](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Functions)
+A list of all functions and their intended way of be used can be found in the [User Functions page](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Functions)
 
 # Engine Parts
 
@@ -125,7 +125,7 @@ These are constants and variables that you define to setup the game's initial se
 > [!IMPORTANT]
 > In this area you will find some settings corresponding to using different languages in your game, you can find more information about them in the [Languages Script section](#languages-script-and-also-sprites-and-fonts-for-different-languages)
 
-[Game configuration and settings](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Game-configuration-and-settings)
+[Game configuration and settings](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Game-configuration-and-settings)
 
 ## Game Menu (Recommended second thing you do when creating your game)
 
@@ -139,11 +139,11 @@ If you don't want to make a menu yet, you have to at least make a simple one so 
 
 You will be working mainly in the script `scr_game_menu` for all the stuff that can be done with a game menu.
 
-1. [Basics of how to make a game menu](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Game-menu#1-basics-of-game-menu-properties)
-2. [Making a simple game menu](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Game-menu#2-making-a-simple-game-menu)
-3. [Setting up submenus for settings or more](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Game-menu#3-setting-up-submenus-for-settings-or-more)
-4. [Making an achievement menu system](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Game-menu#4-making-an-achievement-menu-system)
-5. [Testing rooms without a game menu (Skipping the game menu)](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Game-menu#5-testing-rooms-without-a-game-menu-skipping-the-game-menu)
+1. [Basics of how to make a game menu](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Game-menu#1-basics-of-game-menu-properties)
+2. [Making a simple game menu](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Game-menu#2-making-a-simple-game-menu)
+3. [Setting up submenus for settings or more](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Game-menu#3-setting-up-submenus-for-settings-or-more)
+4. [Making an achievement menu system](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Game-menu#4-making-an-achievement-menu-system)
+5. [Testing rooms without a game menu (Skipping the game menu)](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Game-menu#5-testing-rooms-without-a-game-menu-skipping-the-game-menu)
 
 ## Overworld and Player in the Overworld
 
@@ -159,12 +159,12 @@ The overworld is mostly object oriented, so it is recommended you understand the
 > [!WARNING]
 > In the overworld there always has to be an `obj_player_overworld` instance present, even in battles too (although it's invisible there), mostly because most interactions and events depend on the player, so make sure the player is always present and never removed, if you need the player removed and such, set its alpha to 0 and make it not collidable by setting its `can_collide` property to false.
 
-1. [Basics of overworld rooms](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Overworld-and-player-in-the-overworld#1-basics-of-overworld-rooms)
-2. [Properties of the player object](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Overworld-and-player-in-the-overworld#2-properties-of-the-player-object)
-3. [Managing interactions in objects (pushing, state manipulation, moving)](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Overworld-and-player-in-the-overworld#3-managing-interactions-in-objects-pushing-state-manipulation-moving)
-4. [Room transitions](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Overworld-and-player-in-the-overworld#4-room-transitions)
-5. [Event management and triggering](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Overworld-and-player-in-the-overworld#5-event-management-and-triggering)
-6. [Music and dynamic borders in overworld](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Overworld-and-player-in-the-overworld#6-music-and-dynamic-borders-in-overworld)
+1. [Basics of overworld rooms](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Overworld-and-player-in-the-overworld#1-basics-of-overworld-rooms)
+2. [Properties of the player object](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Overworld-and-player-in-the-overworld#2-properties-of-the-player-object)
+3. [Managing interactions in objects (pushing, state manipulation, moving)](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Overworld-and-player-in-the-overworld#3-managing-interactions-in-objects-pushing-state-manipulation-moving)
+4. [Room transitions](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Overworld-and-player-in-the-overworld#4-room-transitions)
+5. [Event management and triggering](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Overworld-and-player-in-the-overworld#5-event-management-and-triggering)
+6. [Music and dynamic borders in overworld](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Overworld-and-player-in-the-overworld#6-music-and-dynamic-borders-in-overworld)
 
 ### Cell Functions (Player Menu)
 
@@ -177,8 +177,8 @@ So the Cell functions are just functions that execute when the player selects th
 > [!IMPORTANT]
 > The CELL options's UI text is located in the ui text function of the `scr_language_texts` script, the system requires it to be there, make sure you use that as well as using the dialogues function from the same script for your dialogues too for easy on translation.
 
-1. [Setting up the CELL options](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Overworld-‐-Cell-functions-(Player-menu)#1-setting-up-the-cell-options)
-2. [Executing functions/events from CELL options](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Overworld-‐-Cell-functions-(Player-menu)#2-executing-functionsevents-from-cell-options)
+1. [Setting up the CELL options](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Overworld-‐-Cell-functions-(Player-menu)#1-setting-up-the-cell-options)
+2. [Executing functions/events from CELL options](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Overworld-‐-Cell-functions-(Player-menu)#2-executing-functionsevents-from-cell-options)
 
 ## Dialogues system
 
@@ -192,9 +192,9 @@ The dialogues system is an entire separate thing that doesn't depend on Overworl
 
 To create different dialogues and trigger different events while a dialog is playing, as well as other features the dialog system has included in them, dialogues use a variety of <ins>commands</ins> enclosed in **squared brackets []** with specific words and data in them to make the text have different effects and trigger other functions of the game.
 
-1. [How to create dialog instances anywhere in the game](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Dialogues-system#1-how-to-create-dialog-instances-anywhere-in-the-game)
-2. [Commands of the dialog system](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Dialogues-system#2-commands-of-the-dialog-system)
-3. [Usage and manipulation of the dialog system through its exposed functions](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Dialogues-system#3-usage-and-manipulation-of-the-dialog-system-through-its-exposed-functions)
+1. [How to create dialog instances anywhere in the game](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Dialogues-system#1-how-to-create-dialog-instances-anywhere-in-the-game)
+2. [Commands of the dialog system](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Dialogues-system#2-commands-of-the-dialog-system)
+3. [Usage and manipulation of the dialog system through its exposed functions](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Dialogues-system#3-usage-and-manipulation-of-the-dialog-system-through-its-exposed-functions)
 
 > [!NOTE]
 > The dialogues used in the whole engine use this system, so anywhere where you the engine asks for a dialogue, you can use the commands and dialog functions as long as you use the correct **reference of the dialog system**, which is the `obj_game.dialog` variable.
@@ -210,9 +210,9 @@ Items are also an important part of Undertale, giving you stats as equippable ar
 
 You'll mainly change the script `scr_item_functions`, changing existing code to customize the behavior for the items that you define in the item pool function from the `scr_language_texts` script.
 
-1. [Basics of item properties and creation](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Items#1-basics-of-item-properties-and-creation)
-2. [Defining item dialogues and types](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Items#2-defining-item-dialogues-and-types)
-3. [Triggering events with items](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Items#3-triggering-events-with-items)
+1. [Basics of item properties and creation](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Items#1-basics-of-item-properties-and-creation)
+2. [Defining item dialogues and types](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Items#2-defining-item-dialogues-and-types)
+3. [Triggering events with items](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Items#3-triggering-events-with-items)
 
 ## Saving Progress and Data (Settings)
 
@@ -225,8 +225,8 @@ Saving data of the game and settings are handled differently with specific funct
 > [!NOTE]
 > By default the engine itself only handles one save file, there are not multiple save files, if you want to add support to multiple save files, check out the [Programmer Manual page](https://github.com/Cezar-Andrade/Undermaker/wiki/Programmer-Manual) for it.
 
-1. [Saving in-game with save points in overworld](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Saving-progress-and-data-(Settings)#1-saving-in-game-with-save-points-in-overworld)
-2. [Saving game settings from the game menu](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Saving-progress-and-data-(Settings)#2-saving-game-settings-from-the-game-menu)
+1. [Saving in-game with save points in overworld](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Saving-progress-and-data-(Settings)#1-saving-in-game-with-save-points-in-overworld)
+2. [Saving game settings from the game menu](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Saving-progress-and-data-(Settings)#2-saving-game-settings-from-the-game-menu)
 
 ## Languages Script (and also Sprites and Fonts for different Languages)
 
@@ -237,10 +237,10 @@ While not necessary, the Languages Script, Sprites and Fonts for different langu
 > [!TIP]
 > Depending on your target language, the fonts may not support the character the language contains, like japenese or russian, so make sure the fonts you use for specific languages are included in the project's resources, you can assign each font to its corresponding language, you don't have to find a font that supports all characters of your target languages.
 
-1. [Basics of the languages script](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Languages-Script#1-basics-of-the-languages-script)
-2. [UI text language function](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Languages-Script#2-ui-text-language-function)
-3. [Dialogues and Item language functions](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Languages-Script#3-dialogues-and-item-language-functions)
-4. [Setting up Sprites and Fonts for different languages](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Languages-Script#4-setting-up-sprites-and-fonts-for-different-languages)
+1. [Basics of the languages script](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Languages-Script#1-basics-of-the-languages-script)
+2. [UI text language function](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Languages-Script#2-ui-text-language-function)
+3. [Dialogues and Item language functions](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Languages-Script#3-dialogues-and-item-language-functions)
+4. [Setting up Sprites and Fonts for different languages](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Languages-Script#4-setting-up-sprites-and-fonts-for-different-languages)
 
 ## Battles
 
@@ -276,11 +276,11 @@ There cannot be battles without enemies! Here you will learn how to use the func
 
 You will be working mainly with the script <ins>scr_enemies</ins> for all your enemy creation stuff, other scripts manage specific parts of enemies like the attacks and bullets they use, but that's covered in the [Enemy Attacks and Bullets section](#enemy-attacks-and-bullets-menu-attacks-too).
 
-1. [Basics of enemy properties](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Enemies#1-basics-of-enemy-properties)
-2. [Position and animation of enemies](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Enemies#2-position-and-animation-of-enemies)
-3. [Flavor text dialog flow control and manipulation](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Enemies#3-flavor-text-dialog-flow-control-and-manipulation)
-4. [Dialog and Attack selection of enemies](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Enemies#4-dialog-and-attack-selection-of-enemies)
-5. [ACT commands on enemies](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Enemies#5-act-commands-on-enemies)
+1. [Basics of enemy properties](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Enemies#1-basics-of-enemy-properties)
+2. [Position and animation of enemies](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Enemies#2-position-and-animation-of-enemies)
+3. [Flavor text dialog flow control and manipulation](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Enemies#3-flavor-text-dialog-flow-control-and-manipulation)
+4. [Dialog and Attack selection of enemies](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Enemies#4-dialog-and-attack-selection-of-enemies)
+5. [ACT commands on enemies](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Enemies#5-act-commands-on-enemies)
 
 ### Enemy Attacks and Bullets (Menu Attacks too)
 
@@ -293,13 +293,13 @@ To teach you how to make attacks since there's several functions on how you mani
 You will be working with the scripts `scr_enemie_bullets` and `scr_enemie_attacks` for all your enemy bullets and attack creation stuff.
 
 > [!NOTE]
-> If you want to <ins>create more player soul modes</ins>, you will have to mess around with the engine a little bit, check out the [Programmer Manual page](https://github.com/Cezar-Andrade/Undermaker/wiki/Programmer-Manual) for that.
+> If you want to <ins>create more player soul modes</ins>, you will have to mess around with the engine a little bit, check out the [Programmer Manual page](https://github.com/Raylynx-Creations/Undermaker/wiki/Programmer-Manual) for that.
 
-1. [Basics of attack creation properties](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Enemy-attacks-and-bullets-(Menu-attacks-too)#1-basics-of-attack-creation-properties)
-2. [Menu attacks vs Normal attacks (properties)](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Enemy-attacks-and-bullets-(Menu-attacks-too)#2-menu-attacks-vs-normal-attacks-properties)
-3. [Bullet properties and manipulation](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Enemy-attacks-and-bullets-(Menu-attacks-too)#3-bullet-properties-and-manipulation)
-4. [Battle box properties and manipulation (Polygonal box)](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Enemy-attacks-and-bullets-(Menu-attacks-too)#4-battle-box-properties-and-manipulation-polygonal-box)
-5. [Player soul properties and manipulation (Soul modes)](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Enemy-attacks-and-bullets-(Menu-attacks-too)#5-player-soul-properties-and-manipulation-soul-modes)
+1. [Basics of attack creation properties](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Enemy-attacks-and-bullets-(Menu-attacks-too)#1-basics-of-attack-creation-properties)
+2. [Menu attacks vs Normal attacks (properties)](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Enemy-attacks-and-bullets-(Menu-attacks-too)#2-menu-attacks-vs-normal-attacks-properties)
+3. [Bullet properties and manipulation](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Enemy-attacks-and-bullets-(Menu-attacks-too)#3-bullet-properties-and-manipulation)
+4. [Battle box properties and manipulation (Polygonal box)](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Enemy-attacks-and-bullets-(Menu-attacks-too)#4-battle-box-properties-and-manipulation-polygonal-box)
+5. [Player soul properties and manipulation (Soul modes)](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Enemy-attacks-and-bullets-(Menu-attacks-too)#5-player-soul-properties-and-manipulation-soul-modes)
 
 ### Player Attacks (FIGHT)
 
@@ -309,9 +309,9 @@ Player attacks are the little mini games that are used to determinate how potent
 
 You will be working with the script `scr_player_attacks` for all your player attack related stuff.
 
-1. [Basics of player attack properties](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Player-attacks-(FIGHT)#1-basics-of-player-attack-properties)
-2. [Creating a player attack](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Player-attacks-(FIGHT)#2-creating-a-player-attack)
-3. [Handling damage UI animations and enemy function execution](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Player-attacks-(FIGHT)#3-handling-damage-ui-animations-and-enemy-function-execution)
+1. [Basics of player attack properties](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Player-attacks-(FIGHT)#1-basics-of-player-attack-properties)
+2. [Creating a player attack](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Player-attacks-(FIGHT)#2-creating-a-player-attack)
+3. [Handling damage UI animations and enemy function execution](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Player-attacks-(FIGHT)#3-handling-damage-ui-animations-and-enemy-function-execution)
 
 ### Player Flee Events (MERCY - FLEE)
 
@@ -321,9 +321,9 @@ Whenver the player attempts to FLEE from the MERCY menu, an event is triggered, 
 
 By default a chance is being handled and given to you to define if you actually did manage to flee or not, you can change that autcome in the FLEE event, and play out animations to give life on how you are exactly FLEEing a battle.
 
-1. [Basics of FLEE event properties](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Player-flee-events-(MERCY-‐-FLEE)#1-basics-of-flee-event-properties)
-2. [FLEE chance management and overriding outcome](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Player-flee-events-(MERCY-‐-FLEE)#2-flee-chance-management-and-overriding-outcome)
-3. [FLEE event selection in battles](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Player-flee-events-(MERCY-‐-FLEE)#3-flee-event-selection-in-battles)
+1. [Basics of FLEE event properties](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Player-flee-events-(MERCY-‐-FLEE)#1-basics-of-flee-event-properties)
+2. [FLEE chance management and overriding outcome](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Player-flee-events-(MERCY-‐-FLEE)#2-flee-chance-management-and-overriding-outcome)
+3. [FLEE event selection in battles](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Player-flee-events-(MERCY-‐-FLEE)#3-flee-event-selection-in-battles)
 
 ### Battle Backgrounds
 
@@ -333,8 +333,8 @@ Battles come with background to flesh out the ambience in which they are happeni
 
 While making background is not necessary, it's quite easy to make and some functions to start the battle give you a way to start a battle with you defined background.
 
-1. [Basics of battle background properties](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Battle-backgrounds#1-basics-of-battle-background-properties)
-2. [Changing backgrounds in the middle of a battle](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Battle-backgrounds#2-changing-backgrounds-in-the-middle-of-a-battle)
+1. [Basics of battle background properties](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Battle-backgrounds#1-basics-of-battle-background-properties)
+2. [Changing backgrounds in the middle of a battle](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Battle-backgrounds#2-changing-backgrounds-in-the-middle-of-a-battle)
 
 ### Random Encounters (Battle Triggering)
 
@@ -345,6 +345,8 @@ While not necessary for you to setup (in case you want to make a full on somewha
 > [!TIP]
 > It is recommended you have a solid understanding on how Enemies are created and managed as well as Battle Backgrounds since we need enemies to trigger a random battle encounter and a background to give it more life (although background is not mandatory), if you're triggering a battle sequence to just dodge one single attack, then you don't necessarilly need enemies, but you do need an <ins>Enemy Attack</ins> at least.
 
-1. [Configuring and setting up the random encounters](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Random-encounters-(Battle-triggering)#1-configuring-and-setting-up-the-random-encounters)
-2. [Triggering battles without the random encounter system](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Random-encounters-(Battle-triggering)#2-triggering-battles-without-the-random-encounter-system)
-3. [Triggering attack only battles in events](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual:-Battles-‐-Random-encounters-(Battle-triggering)#3-triggering-attack-only-battles-in-events)
+1. [Configuring and setting up the random encounters](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Random-encounters-(Battle-triggering)#1-configuring-and-setting-up-the-random-encounters)
+2. [Triggering battles without the random encounter system](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Random-encounters-(Battle-triggering)#2-triggering-battles-without-the-random-encounter-system)
+3. [Triggering attack only battles in events](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Random-encounters-(Battle-triggering)#3-triggering-attack-only-battles-in-events)
+
+### Battle Buttons (Order change and trigger of functions)
