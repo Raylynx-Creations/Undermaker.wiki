@@ -300,6 +300,7 @@ You will be working with the scripts `scr_enemie_bullets` and `scr_enemie_attack
 3. [Bullet properties and manipulation](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Enemy-attacks-and-bullets-(Menu-attacks-too)#3-bullet-properties-and-manipulation)
 4. [Battle box properties and manipulation (Polygonal box)](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Enemy-attacks-and-bullets-(Menu-attacks-too)#4-battle-box-properties-and-manipulation-polygonal-box)
 5. [Player soul properties and manipulation (Soul modes)](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Enemy-attacks-and-bullets-(Menu-attacks-too)#5-player-soul-properties-and-manipulation-soul-modes)
+6. [Toggling player status effects](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Enemy-attacks-and-bullets-(Menu-attacks-too)#6-toggling-player-status-effects)
 
 ### Player Attacks (FIGHT)
 
@@ -350,3 +351,12 @@ While not necessary for you to setup (in case you want to make a full on somewha
 3. [Triggering attack only battles in events](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Random-encounters-(Battle-triggering)#3-triggering-attack-only-battles-in-events)
 
 ### Battle Buttons (Order change and trigger of functions)
+
+Sometimes in battle you want to change the order the player selects the buttons and change the layout to make the buttons be on top of others and you want to bind up and down key presses to move around the new structure of buttons, well that's totally doable with this engine with the use of some special functions, there's just small considerations that you have to take in mind when handling with them.
+
+<img width="284" height="94" alt="image" src="https://github.com/user-attachments/assets/ecb7fae8-f805-46bd-a540-45a76a0de237" />
+
+1. [Changing button order](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Battle-Buttons-(Order-change-and-trigger-of-functions)#1-changing-button-order)
+2. [Moving around buttons on the UI (and some other UI elements)](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Battle-Buttons-(Order-change-and-trigger-of-functions)#2-moving-around-buttons-on-the-ui-and-some-other-ui-elements)
+3. [Assigning functions to alter the selection order of the buttons](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Battle-Buttons-(Order-change-and-trigger-of-functions)#3-assigning-functions-to-alter-the-selection-order-of-the-buttons)
+4. [Making buttons interact with the player on attacks](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Battle-Buttons-(Order-change-and-trigger-of-functions)#4-making-buttons-interact-with-the-player-on-attacks)
