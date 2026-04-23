@@ -16,3 +16,7 @@
 
 # 5. Player soul properties and manipulation (Soul modes)
 
+
+
+# 6. Toggling player status effects
+
