@@ -6,7 +6,7 @@ To begin first of all you need to download the project template and load it on G
 > [!WARNING]
 > Undermaker was made and runs on Game Maker Studio 2 Runtime v2024.14.4.268, if you're using another version things might break or not work, preferibily use that version, the project will try to stay up to updates on GMS2, but in case it's not, try to use the recommended runtime version.
 
-Visit the [Gamejolt game page of Undermaker](https://gamejolt.com/games/undermaker/913708) or the [releases in Github of Undermaker](https://github.com/Cezar-Andrade/Undermaker/releases) and **download the .yymps file or .yyz of the project template**, there's also a testing build already built in case you just want to see what the engine is capable of and try it out before downloading the project template file.
+Visit the [Gamejolt game page of Undermaker](https://gamejolt.com/games/undermaker/913708) or the [releases in Github of Undermaker](https://github.com/Raylynx-Creations/Undermaker/releases) and **download the .yymps file or .yyz of the project template**, there's also a testing build already built in case you just want to see what the engine is capable of and try it out before downloading the project template file.
 
 <img width="775" height="250" alt="image" src="https://github.com/user-attachments/assets/547be9e0-6737-4fb3-a930-feef08d3078f" />  <img width="350" height="250" alt="image" src="https://github.com/user-attachments/assets/f9bf2117-20ac-47ad-b8f2-c781f04f292c" />
 
@@ -55,6 +55,6 @@ Select a location for the project that will be created, and let Game Maker Studi
 
 Now that you have Undermaker setup you can begin creating stuff!
 
-Visit the [User Manual page](https://github.com/Cezar-Andrade/Undermaker/wiki/User-Manual) to learn how to make diverse stuff in the Undermaker engine.
+Visit the [User Manual page](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual) to learn how to make diverse stuff in the Undermaker engine.
 
-If you are looking to edit the engine to do more advanced systems, mechanics or animations visit the [Programmer Manual page](https://github.com/Cezar-Andrade/Undermaker/wiki/Programmer-Manual) to learn how to modify the Undermaker engine without breaking it.
+If you are looking to edit the engine to do more advanced systems, mechanics or animations visit the [Programmer Manual page](https://github.com/Raylynx-Creations/Undermaker/wiki/Programmer-Manual) to learn how to modify the Undermaker engine without breaking it.
