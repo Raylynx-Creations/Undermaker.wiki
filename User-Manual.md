@@ -356,7 +356,7 @@ Sometimes in battle you want to change the order the player selects the buttons 
 
 <img width="284" height="94" alt="image" src="https://github.com/user-attachments/assets/ecb7fae8-f805-46bd-a540-45a76a0de237" />
 
-1. [Changing button order](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Battle-Buttons-(Order-change-and-trigger-of-functions)#1-changing-button-order)
-2. [Moving around buttons on the UI (and some other UI elements)](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Battle-Buttons-(Order-change-and-trigger-of-functions)#2-moving-around-buttons-on-the-ui-and-some-other-ui-elements)
-3. [Assigning functions to alter the selection order of the buttons](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Battle-Buttons-(Order-change-and-trigger-of-functions)#3-assigning-functions-to-alter-the-selection-order-of-the-buttons)
-4. [Making buttons interact with the player on attacks](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Battle-Buttons-(Order-change-and-trigger-of-functions)#4-making-buttons-interact-with-the-player-on-attacks)
+1. [Changing button order](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Battle-buttons-(Order-change-and-trigger-of-functions)#1-changing-button-order)
+2. [Moving around buttons on the UI (and some other UI elements)](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Battle-buttons-(Order-change-and-trigger-of-functions)#2-moving-around-buttons-on-the-ui-and-some-other-ui-elements)
+3. [Assigning functions to alter the selection order of the buttons](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Battle-buttons-(Order-change-and-trigger-of-functions)#3-assigning-functions-to-alter-the-selection-order-of-the-buttons)
+4. [Making buttons interact with the player on attacks](https://github.com/Raylynx-Creations/Undermaker/wiki/User-Manual:-Battles-‐-Battle-buttons-(Order-change-and-trigger-of-functions)#4-making-buttons-interact-with-the-player-on-attacks)
